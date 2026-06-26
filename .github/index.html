@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>정현우 포트폴리오 | 레벨업형 개발자</title>
+    <style>
+      /* 1. 디자인 시스템 정의 (Theme & Variables) */
+      :root {
+        --primary: #e05a2b;
+        --primary-glow: rgba(224, 90, 43, 0.4);
+        --primary-dim: rgba(224, 90, 43, 0.1);
+        --bg-main: #090d16; /* 더 깊고 몰입감 있는 우주 느낌의 다크 네이비 */
+        --bg-card: rgba(15, 23, 42, 0.65); /* 전류 투과율을 위한 정밀 투명도 */
+        --border: rgba(51, 65, 85, 0.5);
+        --border-hover: rgba(224, 90, 43, 0.6);
+        --text-main: #f8fafc;
+        --text-sub: #cbd5e1;
+        --text-muted: #64748b;
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      /* 2. 글로벌 스타일 초기화 */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        font-family:
+          'Pretendard',
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          Roboto,
+          sans-serif;
+        line-height: 1.7;
+        word-break: keep-all;
+        overflow-x: hidden;
+      }
+
+      /* 고성능 배경 전류 캔버스 */
+      #electric-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 28px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* 3. 모던 프리미엄 네비게이션 헤더 */
+      header {
+        position: sticky;
+        top: 0;
+        background: rgba(9, 13, 22, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+        z-index: 100;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+      }
+
+      .logo {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: var(--text-main);
+        text-transform: uppercase;
+      }
+
+      .logo span {
+        color: var(--primary);
+      }
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--primary-dim);
+        border: 1px solid rgba(224, 90, 43, 0.3);
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        background-color: var(--primary);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(224, 90, 43, 0.7);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 6px rgba(224, 90, 43, 0);
+        }
+        100% {
+          transform: scale(0.95);
+          box-shadow: 0 0 0 0 rgba(224, 90, 43, 0);
+        }
+      }
+
+      /* 4. 와이드 비주얼 영웅 영역 (Hero) */
+      .hero-section {
+        padding: 80px 0 60px 0;
+        text-align: center;
+      }
+
+      .hero-card {
+        background: linear-gradient(
+          135deg,
+          rgba(30, 41, 59, 0.5),
+          rgba(15, 23, 42, 0.8)
+        );
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 60px 40px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+      }
+
+      .profile-frame {
+        position: relative;
+        width: 130px;
+        height: 130px;
+      }
+
+      .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 32%;
+        background-image: url('image/profile.jpeg');
+        background-size: cover;
+        background-position: center;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        z-index: 2;
+        position: relative;
+      }
+
+      .profile-frame::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 34%;
+        background: linear-gradient(135deg, var(--primary), #ff7e47);
+        z-index: 1;
+        opacity: 0.8;
+      }
+
+      .hero-text h1 {
+        font-size: 42px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1.3;
+        margin-bottom: 8px;
+        background: linear-gradient(to right, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-tagline {
+        font-size: 18px;
+        color: var(--primary);
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      /* 5. 구조적 비주얼 그리드 레이아웃 */
+      .layout-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 32px;
+        margin-bottom: 60px;
+      }
+
+      .section-box {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: var(--transition);
+      }
+
+      .section-box:hover {
+        border-color: var(--border-hover);
+        box-shadow: 0 15px 35px -10px var(--primary-glow);
+      }
+
+      .ui-title {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: -0.02em;
+      }
+
+      .ui-title::before {
+        content: '//';
+        color: var(--primary);
+        font-weight: 900;
+      }
+
+      /* 소개문 단락 정제 */
+      .intro-paragraphs p {
+        color: var(--text-sub);
+        font-size: 16px;
+        margin-bottom: 20px;
+        text-align: justify;
+      }
+
+      .intro-paragraphs p:last-child {
+        margin-bottom: 0;
+      }
+
+      .highlight-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.5;
+        margin-bottom: 24px;
+        border-left: 3px solid var(--primary);
+        padding-left: 16px;
+      }
+
+      /* 대시보드형 스킬 아키텍처 */
+      .skill-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .skill-card {
+        background: rgba(30, 41, 59, 0.4);
+        border: 1px solid var(--border);
+        padding: 20px;
+        border-radius: var(--radius-md);
+      }
+
+      .skill-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .skill-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .skill-pct {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .skill-bar-outer {
+        background: #0f172a;
+        height: 6px;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .skill-bar-inner {
+        background: linear-gradient(to right, var(--primary), #ff7e47);
+        height: 100%;
+        border-radius: 10px;
+        box-shadow: 0 0 10px var(--primary);
+      }
+
+      /* 인포그래픽 타임라인 (History) */
+      .timeline-box {
+        margin-bottom: 32px;
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 24px;
+        border-left: 2px solid var(--border);
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .timeline-item {
+        position: relative;
+      }
+
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -29px;
+        top: 6px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--primary);
+        border: 2px solid var(--bg-main);
+        transition: var(--transition);
+      }
+
+      .timeline-item:hover::before {
+        background-color: #fff;
+        box-shadow: 0 0 8px var(--primary);
+      }
+
+      .time-date {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--primary);
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .time-content {
+        font-size: 15px;
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      /* 라이선스 미니 그리드 */
+      .license-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        list-style: none;
+      }
+
+      .license-item {
+        background: rgba(15, 23, 42, 0.5);
+        border: 1px solid var(--border);
+        padding: 14px;
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .license-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .license-date {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      /* 6. 핵심역량 가로 3열 와이드 그리드 */
+      .wide-section {
+        margin-bottom: 60px;
+      }
+
+      .core-layout {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .core-ui-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: var(--transition);
+      }
+
+      .core-ui-card:hover {
+        border-color: var(--border-hover);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      }
+
+      .core-icon-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .core-number {
+        font-size: 14px;
+        font-weight: 900;
+        color: var(--primary);
+        background: var(--primary-dim);
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+      }
+
+      .core-ui-card h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .core-ui-card p {
+        font-size: 14.5px;
+        color: var(--text-sub);
+        line-height: 1.65;
+      }
+
+      /* 7. 프로젝트 쇼케이스 매트릭스 그리드 */
+      .project-matrix {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-bottom: 80px;
+      }
+
+      .showcase-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .showcase-card:hover {
+        border-color: var(--border-hover);
+        box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      .card-header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .title-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .ui-badge {
+        background: var(--primary-dim);
+        border: 1px solid rgba(224, 90, 43, 0.4);
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        letter-spacing: 0.5px;
+      }
+
+      .showcase-card h3 {
+        font-size: 24px;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      .project-time {
+        font-size: 14px;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      /* 프로젝트 이미지 컨테이너 (비율 유지 최적화) */
+      .showcase-img-wrapper {
+        width: 100%;
+        background-color: rgba(15, 23, 42, 0.4);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* 01번 프로젝트 전용 컨테이너 고유 높이 (세로가 긴 통합 이미지 대응) */
+      .run-app-wrapper {
+        height: 520px;
+      }
+
+      /* 일반 프로젝트 이미지 기본 높이 */
+      .normal-wrapper {
+        height: 280px;
+      }
+
+      .showcase-img {
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: var(--transition);
+      }
+
+      /* 세로 비율 유지가 필요한 01번 이미지는 contain으로 왜곡 방지 */
+      .showcase-img.contain {
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+
+      .showcase-card:hover .showcase-img {
+        transform: scale(1.02);
+      }
+
+      .project-body-text {
+        font-size: 15.5px;
+        color: var(--text-sub);
+        line-height: 1.7;
+      }
+
+      /* 트렌디 퓨처리틱 기여도 게이지 & 깃허브 링크 레이아웃 */
+      .card-footer-layout {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(51, 65, 85, 0.4);
+      }
+
+      .gauge-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .gauge-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .gauge-track {
+        width: 200px;
+        height: 4px;
+        background: #0f172a;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .gauge-fill {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 2px;
+        box-shadow: 0 0 8px var(--primary);
+      }
+
+      .gauge-number {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      /* 프리미엄 깃허브 버튼 스타일 */
+      .github-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .github-link:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        box-shadow: 0 0 12px var(--primary-glow);
+        transform: translateY(-2px);
+      }
+
+      .github-link svg {
+        fill: currentColor;
+        width: 16px;
+        height: 16px;
+      }
+
+      /* 8. 미니멀 프리미엄 푸터 */
+      footer {
+        background-color: #04070d;
+        border-top: 1px solid rgba(51, 65, 85, 0.4);
+        padding: 60px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-brand h2 {
+        font-size: 24px;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      .footer-brand p {
+        font-size: 15px;
+        color: var(--primary);
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      .footer-contact {
+        text-align: right;
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      .footer-contact strong {
+        color: #fff;
+        font-size: 16px;
+      }
+
+      /* 9. 테블릿 & 모바일 반응형 완벽 대응 */
+      @media (max-width: 960px) {
+        .layout-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .core-layout {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .hero-card {
+          padding: 40px 24px;
+        }
+        .hero-text h1 {
+          font-size: 32px;
+        }
+        .card-header-top {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .project-time {
+          align-self: flex-start;
+        }
+        .run-app-wrapper {
+          height: 380px; /* 모바일 환경에 맞게 01번 이미지 높이 축소 */
+        }
+        .normal-wrapper {
+          height: 200px;
+        }
+        .card-footer-layout {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+        .github-link {
+          width: 100%;
+          justify-content: center;
+        }
+        .footer-inner {
+          flex-direction: column;
+          text-align: center;
+          gap: 32px;
+        }
+        .footer-contact {
+          text-align: center;
+        }
+        .license-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="electric-bg"></canvas>
+
+    <header>
+      <div class="container nav-container">
+        <div class="logo">xlouisjungx <span>//</span></div>
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          LEVEL UPING NOW
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="hero-section">
+        <div class="hero-card">
+          <div class="profile-frame">
+            <div class="profile-img"></div>
+          </div>
+          <div class="hero-text">
+            <h1>레벨업형 개발자, 정현우</h1>
+            <p class="hero-tagline">Infinite Growth Potential</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout-grid">
+        <section class="section-box">
+          <h2 class="ui-title">Introduce</h2>
+          <div class="intro-paragraphs">
+            <div class="highlight-text">
+              안녕하세요! 경험을 축적하여 스스로의 가치를 무한히 갱신하는 개발자
+              정현우입니다.
+            </div>
+            <p>
+              경험이 쌓일수록 스킬이 다양해지고 개발 역량도 함께 성장합니다.
+              또한 경험을 통해 얻은 고유한 특성도 존재합니다. 저는 사용자 중심의
+              개선, 효율적인 협업, 자연스러운 성장을 중요하게 생각하며, 이를
+              바탕으로 개발에 임하고 있습니다.
+            </p>
+            <p>
+              사용자 입장에서 불편한 요소를 지속적으로 찾아 개선하고, 완성도
+              높은 개발을 통해 사용자 경험을 항상 최고조로 향상시키는 코딩
+              환경을 지향합니다.
+            </p>
+            <p>
+              궁극적으로 비즈니스와 유저 모두가 보편적으로 만족할 수 있는 세련된
+              디자인 가이드와 안정적인 핵심 로직 기능을 완벽하게 기획하고 안정성
+              있게 구현해 낼 수 있습니다.
+            </p>
+          </div>
+        </section>
+
+        <div style="display: flex; flex-direction: column; gap: 32px">
+          <section class="section-box">
+            <h2 class="ui-title">History</h2>
+            <ul class="timeline">
+              <li class="timeline-item">
+                <span class="time-date">2025. 07</span>
+                <span class="time-content">크래프톤 정글 8기 수료</span>
+              </li>
+              <li class="timeline-item">
+                <span class="time-date">2024. 07</span>
+                <span class="time-content">빅데이터 IOT 3기 이수</span>
+              </li>
+              <li class="timeline-item">
+                <span class="time-date">2024. 02</span>
+                <span class="time-content">부산외국어고등학교 졸업</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="section-box">
+            <h2 class="ui-title">Certificates</h2>
+            <ul class="license-grid">
+              <li class="license-item">
+                <span class="license-title">문서실무사 1급</span>
+                <span class="license-date">2018. 02</span>
+              </li>
+              <li class="license-item">
+                <span class="license-title">워드프로세서 1급</span>
+                <span class="license-date">2017. 10</span>
+              </li>
+              <li class="license-item">
+                <span class="license-title">컴퓨터활용능력 1급</span>
+                <span class="license-date">2017. 04</span>
+              </li>
+              <li class="license-item">
+                <span class="license-title">ITQ 파워포인트 A급</span>
+                <span class="license-date">2017. 02</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="section-box wide-section">
+        <h2 class="ui-title">Tech Metrics & Skills</h2>
+        <div class="skill-container">
+          <div class="skill-card">
+            <div class="skill-header">
+              <span class="skill-name"
+                >Frameworks (React Native, Spring Boot)</span
+              >
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar-outer">
+              <div class="skill-bar-inner" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <span class="skill-name">Languages (C++, Python)</span>
+              <span class="skill-pct">65%</span>
+            </div>
+            <div class="skill-bar-outer">
+              <div class="skill-bar-inner" style="width: 65%"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <span class="skill-name">Tools (GitHub, Slack)</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-outer">
+              <div class="skill-bar-inner" style="width: 90%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wide-section">
+        <h2 class="ui-title">Core Competencies</h2>
+        <div class="core-layout">
+          <div class="core-ui-card">
+            <div class="core-icon-title">
+              <div class="core-number">01</div>
+              <h4>자연스러운 성장</h4>
+            </div>
+            <p>
+              프로젝트 협업과 실무를 진행하는 과정에서 자신의 부족한 점을 찾아
+              스스로 채워 나갑니다. 이를 반복하며 팀원에게 노하우를 공유하거나
+              프로젝트를 완수합니다.
+            </p>
+          </div>
+          <div class="core-ui-card">
+            <div class="core-icon-title">
+              <div class="core-number">02</div>
+              <h4>효율적인 협업</h4>
+            </div>
+            <p>
+              팀장 경험을 바탕으로 팀원들의 성향과 능력을 파악하여 적합한 역할을
+              분배합니다. 서로 도우며 기한 내에 리스크 없이 마일스톤을 도달하게
+              조율합니다.
+            </p>
+          </div>
+          <div class="core-ui-card">
+            <div class="core-icon-title">
+              <div class="core-number">03</div>
+              <h4>사용자 중심의 개선</h4>
+            </div>
+            <p>
+              유저 관점에서 필요한 기능 인프라와 단점을 정확히 판단하고
+              재구성합니다. 타인으로부터 전달받은 피드백을 수용해 완성도를
+              섬세하게 다듬습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wide-section">
+        <h2 class="ui-title">Project Showcase</h2>
+        <div class="project-matrix">
+          <div class="showcase-card">
+            <div class="card-header-top">
+              <div class="title-group">
+                <span class="ui-badge">Full Stack</span>
+                <h3>01. 넌! 런! 러닝앱</h3>
+              </div>
+              <span class="project-time">2025. 06. 13 ~ 2025. 07. 26</span>
+            </div>
+            <div class="showcase-img-wrapper run-app-wrapper">
+              <div
+                class="showcase-img contain"
+                style="background-image: url('image/run-app.png')"
+              ></div>
+            </div>
+            <p class="project-body-text">
+              혼자 달리기에는 지루하고, 러닝 크루에 참여하기에는 시간적 제약과
+              페이스 조절 불가 등 다양한 문제가 있다는 아이디어에서 시작된
+              프로젝트입니다. 이 프로젝트의 목표는 혼자 달리면서도 러닝을 지속할
+              수 있는 동기부여를 제공하고, 나만의 페이스를 조절하며 크루 없이도
+              견고하게 성장할 수 있도록 돕는 러닝 메이트 서비스입니다.
+            </p>
+            <div class="card-footer-layout">
+              <div class="gauge-wrapper">
+                <span class="gauge-label">Contribution</span>
+                <div class="gauge-track">
+                  <div class="gauge-fill" style="width: 80%"></div>
+                </div>
+                <span class="gauge-number">80%</span>
+              </div>
+              <a
+                href="https://github.com/Now-You-Run/You-Run-Front"
+                target="_blank"
+                class="github-link"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                  ></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="card-header-top">
+              <div class="title-group">
+                <span class="ui-badge">IoT</span>
+                <h3>02. 스마트 미러</h3>
+              </div>
+              <span class="project-time">2024. 06. 20 ~ 2024. 07. 09</span>
+            </div>
+            <div class="showcase-img-wrapper run-app-wrapper">
+              <div
+                class="showcase-img contain"
+                style="background-image: url('image/smart-mirror.png')"
+              ></div>
+            </div>
+            <p class="project-body-text">
+              "매일 확인하기 힘든 날씨, 뉴스 정보 등을 바쁜 출근 시간 일상
+              속에서 직관적으로 한 번에 스크리닝할 수 없을까?"라는 생활 밀착형
+              아이디어에서 시작된 스마트 하드웨어 허브 프로젝트입니다. 실시간
+              데이터를 한눈에 구조화하고 뒤쪽 백라이트 LED 피드백 인터페이스 및
+              온습도 자동 연산 제어 인프라를 구축했습니다.
+            </p>
+            <div class="card-footer-layout">
+              <div class="gauge-wrapper">
+                <span class="gauge-label">Contribution</span>
+                <div class="gauge-track">
+                  <div class="gauge-fill" style="width: 100%"></div>
+                </div>
+                <span class="gauge-number">100%</span>
+              </div>
+              <a
+                href="https://github.com/xlouisjungx/Project_MBH"
+                target="_blank"
+                class="github-link"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                  ></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="showcase-card">
+            <div class="card-header-top">
+              <div class="title-group">
+                <span class="ui-badge">Front-end</span>
+                <h3>03. 테트리스 게임</h3>
+              </div>
+              <span class="project-time">2024. 03. 20 ~ 2024. 03. 22</span>
+            </div>
+            <div class="showcase-img-wrapper run-app-wrapper">
+              <div
+                class="showcase-img contain"
+                style="background-image: url('image/tetris.png')"
+              ></div>
+            </div>
+            <p class="project-body-text">
+              대중적인 클래식 테트리스 아케이드 게임을 트렌디한 네온 그래픽
+              비주얼과 모던한 점수 랭킹 로직 시스템으로 리팩토링한 뉴트로
+              프로젝트입니다. 게임 플레이 점수 임계치 매트릭스 도달에 따라 개성
+              있는 상품 리워드 캐릭터(펫)를 지급하고 수집 요소를 도입하여
+              엔터테이닝 요소를 대폭 가미했습니다.
+            </p>
+            <div class="card-footer-layout">
+              <div class="gauge-wrapper">
+                <span class="gauge-label">Contribution</span>
+                <div class="gauge-track">
+                  <div class="gauge-fill" style="width: 60%"></div>
+                </div>
+                <span class="gauge-number">60%</span>
+              </div>
+              <a
+                href="https://github.com/xlouisjungx/c_game_project"
+                target="_blank"
+                class="github-link"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                  ></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <h2>저의 레벨은 미지수입니다.</h2>
+          <p>성장 한계선이 없는 무한 수렴형 엔지니어</p>
+        </div>
+        <div class="footer-contact">
+          <p><strong>정현우</strong> (Hyunwoo Jung)</p>
+          <p>Contact: +82 10-7426-4678</p>
+          <p>Email: programmerlouis@gmail.com</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const canvas = document.getElementById('electric-bg');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const nodes = [];
+        const maxNodes = 45;
+
+        class ElectricNode {
+          constructor() {
+            this.reset();
+          }
+
+          reset() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 1.2;
+            this.vy = (Math.random() - 0.5) * 1.2;
+            this.history = [];
+            this.maxHistory = 12 + Math.floor(Math.random() * 8);
+            this.lineWidth = Math.random() * 1.8 + 1.0;
+            this.alpha = Math.random() * 0.35 + 0.4; // 오렌지 전류 보정 선명도
+          }
+
+          update() {
+            if (Math.random() < 0.07) {
+              this.vx += (Math.random() - 0.5) * 0.6;
+              this.vy += (Math.random() - 0.5) * 0.6;
+            }
+
+            this.x += this.vx;
+            this.y += this.vy;
+
+            this.history.push({ x: this.x, y: this.y });
+            if (this.history.length > this.maxHistory) {
+              this.history.shift();
+            }
+
+            if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+              this.reset();
+            }
+          }
+
+          draw() {
+            if (this.history.length < 2) return;
+
+            ctx.beginPath();
+            ctx.moveTo(this.history[0].x, this.history[0].y);
+
+            for (let i = 1; i < this.history.length; i++) {
+              ctx.lineTo(this.history[i].x, this.history[i].y);
+            }
+
+            ctx.strokeStyle = `rgba(224, 90, 43, ${this.alpha})`;
+            ctx.lineWidth = this.lineWidth;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#e05a2b';
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+          }
+        }
+
+        for (let i = 0; i < maxNodes; i++) {
+          nodes.push(new ElectricNode());
+        }
+
+        function loop() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            nodes[i].update();
+            nodes[i].draw();
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const dx = nodes[i].x - nodes[j].x;
+              const dy = nodes[i].y - nodes[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+
+              if (dist < 150) {
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[j].x, nodes[j].y);
+                ctx.strokeStyle = `rgba(224, 90, 43, ${0.25 * (1 - dist / 150)})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(loop);
+        }
+
+        loop();
+      });
+    </script>
+  </body>
+</html>
