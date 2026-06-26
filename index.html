@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이재호 · AI Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <!-- 터미널 헤더 -->
+    <header class="terminal-bar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="terminal-title">about-me — agent://jaeho9338-code</span>
+    </header>
+
+    <section class="content">
+      <p class="prompt"><span class="user">guest</span>:<span class="path">~</span>$ whoami</p>
+
+      <h1 class="name">이재호 <span class="wave">👋</span></h1>
+      <p class="tagline">AI로 아이디어를 빠르게 제품으로 만드는 <strong>메이커</strong></p>
+
+      <p class="bio">
+        프롬프트 설계부터 풀스택 구현·배포·자동화까지, AI를 도구 삼아 직접 만들고 출시합니다.
+        특히 <strong>AI 교육</strong>에 관심이 많아, 중학생 대상 AI 활용 과외에 쓰는 도구를 직접 개발해 운영했습니다.
+      </p>
+
+      <p class="prompt"><span class="user">guest</span>:<span class="path">~</span>$ cat skills.txt</p>
+      <ul class="skills">
+        <li>TypeScript</li><li>Next.js</li><li>React</li>
+        <li>Python</li><li>Flask</li><li>Flutter</li>
+        <li>Claude / LLM</li><li>Multi-Agent</li>
+      </ul>
+
+      <p class="prompt"><span class="user">guest</span>:<span class="path">~</span>$ ls projects/</p>
+      <ul class="projects">
+        <li>
+          <a href="https://github.com/jaeho9338-code/ai-director-studio" target="_blank" rel="noopener">ai-director-studio</a>
+          <span>프롬프트 완성도를 실시간 분석하는 AI 과외 플랫폼 (Next.js · Anthropic)</span>
+        </li>
+        <li>
+          <a href="https://github.com/jaeho9338-code/ai-agent-company" target="_blank" rel="noopener">ai-agent-company</a>
+          <span>AI 에이전트들이 협업해 사업을 운영하는 자율 멀티에이전트 프레임워크</span>
+        </li>
+        <li>
+          <a href="https://github.com/jaeho9338-code/mission-card-generator" target="_blank" rel="noopener">mission-card-generator</a>
+          <span>관심사 기반 학습 미션카드 PDF 자동 생성기 (Next.js · Claude)</span>
+        </li>
+      </ul>
+
+      <p class="prompt blink"><span class="user">guest</span>:<span class="path">~</span>$ <span class="cursor"></span></p>
+
+      <footer class="links">
+        <a href="https://github.com/jaeho9338-code" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="sep">·</span>
+        <span>Connect AI Agent Challenge 2026</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
