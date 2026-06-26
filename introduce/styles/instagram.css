@@ -1,0 +1,182 @@
+.insta-phone {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  background: #fff;
+  border: 10px solid #111827;
+  border-radius: 2.1rem;
+  overflow: hidden;
+  box-shadow: 0 28px 45px -32px rgba(0, 0, 0, 0.45);
+}
+
+.insta-topbar {
+  height: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.insta-notch {
+  width: 88px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #111827;
+}
+
+.insta-card {
+  padding: 0.95rem 0.95rem 1rem;
+  background: white;
+}
+
+.insta-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.insta-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.insta-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  padding: 2px;
+  background: linear-gradient(135deg, #f97316, #ec4899, #8b5cf6);
+}
+
+.insta-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  background-image: url("../assets/photoimg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.insta-photo {
+  display: block;
+  position: relative;
+  height: 280px;
+  border: 0;
+  border-radius: 1rem;
+  padding: 0;
+  overflow: hidden;
+  background-image: url("../assets/photoimg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.big-heart {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+  color: white;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+
+.big-heart.show {
+  animation: heart-pop 0.9s ease;
+}
+
+@keyframes heart-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  18% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+  58% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.insta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+}
+
+.action-left {
+  display: flex;
+  align-items: center;
+}
+
+.icon-btn,
+.action-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  background: transparent !important;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  line-height: 1;
+  color: #111827;
+  appearance: none;
+  transition:
+    transform 0.16s ease,
+    color 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.icon-btn:hover,
+.action-btn:hover {
+  opacity: 0.85;
+}
+
+.heart-btn:active,
+.action-btn:active {
+  transform: scale(0.92);
+}
+
+.heart-btn.liked {
+  color: #ef4444;
+  transform: scale(1.06);
+}
+
+.action-icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  stroke-width: 2;
+  color: currentColor;
+}
+
+.heart-btn.liked .action-icon {
+  fill: currentColor;
+}
+
+.flip-x {
+  transform: scaleX(-1);
+}
+
+.rotate-send {
+  transform: rotate(20deg);
+}
