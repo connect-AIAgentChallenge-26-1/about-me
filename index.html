@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이승현 · AI Agent 개발자</title>
+  <meta name="description" content="AI agent를 통해 세상을 만들어가는 개발자 이승현의 자기소개 페이지. 역량과 목표를 소개합니다." />
+  <!-- favicon: 인라인 SVG data-URI (외부 요청/404 방지) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2303C75A'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* =========================================================
+       :root 디자인 토큰 — 출처: design.md (NAVER 참고, 미니멀 클린)
+       각 변수는 design.md의 해당 토큰에 1:1 매핑.
+       ========================================================= */
+    :root {
+      /* Color (design.md §2) */
+      --color-brand:      #03C75A;  /* NAVER 시그니처 그린, 액센트 전용 */
+      --color-brand-dark: #02A94B;  /* hover/active (배경/대형 액센트용) */
+      --color-brand-text: #017A37;  /* 작은 그린 텍스트 라벨 전용 (흰 배경 AA ≥4.5:1) */
+      --color-brand-soft: #E7F9EF;  /* 칩/배지 배경 */
+      --color-text:       #222222;  /* 본문 (AA+) */
+      --color-text-sub:   #666666;  /* 보조 (AA) */
+      --color-bg:         #FFFFFF;
+      --color-bg-alt:     #F7F8FA;  /* 교차 섹션 */
+      --color-border:     #EAEBEE;
+      --color-on-brand:   #FFFFFF;
+
+      /* Typography (design.md §3) — 시스템 폰트 전용, CDN 없음 */
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+              "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      --fs-hero:  clamp(2rem, 6vw, 3.5rem);
+      --fs-h2:    clamp(1.5rem, 3.5vw, 2rem);
+      --fs-body:  clamp(1rem, 2.2vw, 1.125rem);
+      --fs-small: 0.875rem;
+
+      /* Spacing (design.md §4) */
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2.5rem;
+      --space-5: 4rem;
+      --space-section: clamp(3rem, 8vw, 6rem);
+      --maxw: 880px;
+
+      /* Radius / Border / Shadow (design.md §5) */
+      --radius: 12px;
+      --radius-pill: 999px;
+      --border: 1px solid var(--color-border);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* ===== Reset / Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-size: var(--fs-body);
+      line-height: 1.7;
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    /* ===== 접근성: 가시적 포커스 (design.md §6) ===== */
+    a:focus-visible, .chip:focus-visible {
+      outline: 2px solid var(--color-brand);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ===== 레이아웃 헬퍼 ===== */
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--space-3); }
+    section { padding: var(--space-section) 0; }
+    section[id] { scroll-margin-top: 72px; } /* 스티키 헤더(60px)에 제목이 가려지지 않도록 */
+    .section-alt { background: var(--color-bg-alt); }
+    .eyebrow {
+      display: inline-block;
+      font-size: var(--fs-small);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-brand-text);
+      margin-bottom: var(--space-1);
+    }
+    h2 { font-size: var(--fs-h2); line-height: 1.25; margin-bottom: var(--space-3); }
+    p { color: var(--color-text); }
+    .sub { color: var(--color-text-sub); }
+
+    /* ===== Top Nav (앵커 전용, JS 없음) ===== */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(8px);
+      border-bottom: var(--border);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav .brand { font-weight: 700; }
+    .nav .brand .dot { color: var(--color-brand); }
+    .nav ul { list-style: none; display: flex; gap: var(--space-3); font-size: var(--fs-small); }
+    .nav a { text-decoration: none; color: var(--color-text-sub); transition: color 0.2s ease; }
+    .nav a:hover { color: var(--color-text); }
+    @media (max-width: 480px) {
+      .nav ul { gap: var(--space-2); }
+      .nav .brand { display: none; }
+    }
+
+    /* ===== Hero ===== */
+    .hero { padding-top: var(--space-5); }
+    .hero .accent-bar {
+      width: 56px; height: 6px; border-radius: var(--radius-pill);
+      background: var(--color-brand); margin-bottom: var(--space-3);
+    }
+    .hero h1 { font-size: var(--fs-hero); line-height: 1.15; letter-spacing: -0.01em; }
+    .hero h1 .name { color: var(--color-brand-dark); }
+    .hero .tagline { margin-top: var(--space-2); font-size: var(--fs-body); color: var(--color-text-sub); max-width: 38ch; }
+    .hero .cta { margin-top: var(--space-4); display: flex; gap: var(--space-2); flex-wrap: wrap; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 700;
+      padding: 0.7rem 1.4rem; border-radius: var(--radius-pill);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-primary { background: var(--color-brand); color: var(--color-on-brand); }
+    .btn-primary:hover { background: var(--color-brand-dark); }
+    .btn-ghost { border: 1px solid var(--color-border); color: var(--color-text); }
+    .btn-ghost:hover { border-color: var(--color-brand); color: var(--color-brand-text); }
+
+    /* ===== About ===== */
+    .about p + p { margin-top: var(--space-2); }
+    .about .lead { font-size: clamp(1.1rem, 2.6vw, 1.35rem); font-weight: 500; }
+
+    /* ===== Skills ===== */
+    .skill-groups { display: grid; gap: var(--space-3); }
+    .card {
+      background: var(--color-bg); border: var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: var(--space-3);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: var(--space-2); }
+    .card h3 .tag { color: var(--color-brand-text); font-size: var(--fs-small); font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; }
+    .chip {
+      display: inline-block; padding: 0.4rem 0.9rem;
+      background: var(--color-brand-soft); color: var(--color-text);
+      border: 1px solid transparent; border-radius: var(--radius-pill);
+      font-size: var(--fs-small); font-weight: 600;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .chip:hover { border-color: var(--color-brand); transform: translateY(-1px); }
+
+    /* ===== Goals ===== */
+    .goals ul { list-style: none; display: grid; gap: var(--space-2); }
+    .goals li {
+      position: relative; padding-left: 1.6rem; color: var(--color-text);
+    }
+    .goals li::before {
+      content: ""; position: absolute; left: 0; top: 0.65em;
+      width: 8px; height: 8px; border-radius: 50%; background: var(--color-brand);
+    }
+    .goals .lead { font-size: clamp(1.1rem, 2.6vw, 1.35rem); font-weight: 500; margin-bottom: var(--space-3); }
+
+    /* ===== Contact ===== */
+    .contact-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+
+    /* ===== Footer ===== */
+    footer { border-top: var(--border); padding: var(--space-4) 0; color: var(--color-text-sub); font-size: var(--fs-small); }
+
+    /* ===== Responsive: 데스크톱 확장 ===== */
+    @media (min-width: 768px) {
+      .skill-groups { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Top Nav (앵커 전용) ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <span class="brand">이승현<span class="dot">.</span></span>
+      <nav aria-label="섹션 내비게이션">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#goals">Goals</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="accent-bar" aria-hidden="true"></div>
+        <h1 id="hero-title">AI agent를 통해<br />세상을 만들어가는<br /><span class="name">개발자, 이승현</span></h1>
+        <p class="tagline">사람의 일을 대신하고 확장하는 AI 에이전트를 설계하고 만듭니다.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">연락하기</a>
+          <a class="btn btn-ghost" href="#skills">역량 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="about section-alt" aria-labelledby="about-title">
+      <div class="wrap">
+        <span class="eyebrow">About</span>
+        <h2 id="about-title">소개</h2>
+        <p class="lead">기술로 사람의 가능성을 넓히는 것에 관심이 많은 개발자입니다.</p>
+        <p class="sub">
+          단순히 동작하는 코드를 넘어서, AI 에이전트가 실제 사람의 문제를 어떻게 해결할 수 있을지를 고민합니다.
+          여러 언어와 도구를 익히며 기초를 다졌고, 지금은 LLM과 에이전트 기술로 아이디어를 빠르게 현실로 만드는 데 집중하고 있습니다.
+        </p>
+        <p class="sub">
+          이 페이지는 네이버 AI Agent 챌린지의 일환으로, 바닐라 HTML과 CSS만으로 직접 제작했습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <span class="eyebrow">Skills</span>
+        <h2 id="skills-title">역량</h2>
+        <div class="skill-groups">
+          <div class="card">
+            <h3>AI / Agent <span class="tag">— 집중 분야</span></h3>
+            <ul class="chips">
+              <li class="chip">Python</li>
+              <li class="chip">LangChain</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Programming Languages</h3>
+            <ul class="chips">
+              <li class="chip">C</li>
+              <li class="chip">C++</li>
+              <li class="chip">Java</li>
+              <li class="chip">JavaScript</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Goals ===== -->
+    <section id="goals" class="goals section-alt" aria-labelledby="goals-title">
+      <div class="wrap">
+        <span class="eyebrow">Goals</span>
+        <h2 id="goals-title">목표</h2>
+        <p class="lead">“AI agent를 통해 세상을 만들어간다.”</p>
+        <ul>
+          <li class="sub">사람의 반복적인 일을 대신하고, 더 가치 있는 일에 집중하게 돕는 에이전트를 만든다.</li>
+          <li class="sub">기술의 깊이와 사용자의 문제를 함께 보는, 신뢰할 수 있는 개발자로 성장한다.</li>
+          <li class="sub">아이디어가 머무르지 않고 실제 서비스로 이어지도록, 끝까지 만들어내는 사람이 된다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-title">연락처</h2>
+        <p class="sub">함께 이야기 나누고 싶다면 언제든 연락 주세요.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://github.com/seunghyeon-L" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/%EC%8A%B9%ED%98%84-%EC%9D%B4-5808a63b6/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 이승현 · NAVER AI Agent Challenge · Built with vanilla HTML &amp; CSS
+    </div>
+  </footer>
+</body>
+</html>

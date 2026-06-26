@@ -1,0 +1,5 @@
+# oh-my-claudecode (OMC) runtime state — 휘발성, 추적 제외
+.omc/state/
+.omc/logs/
+.omc/notepad.md
+.omc/project-memory.json
