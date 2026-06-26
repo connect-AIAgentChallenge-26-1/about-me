@@ -3,127 +3,388 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>채민석 - About Me</title>
+  <title>채민석 (Minseok Chae)</title>
   <style>
+    :root {
+      --bg:      #0d0d11;
+      --surface: #12121a;
+      --border:  #1c1c28;
+      --accent:  #f59e0b;
+      --t1:      #f0f0f8;
+      --t2:      #9898b8;
+      --t3:      #44445a;
+      --r:       8px;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #0f0f13;
-      color: #e0e0e8;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      font-family: -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--t1);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .card {
-      background: #1a1a24;
-      border: 1px solid #2e2e42;
-      border-radius: 16px;
-      padding: 3rem 2.5rem;
-      max-width: 520px;
-      width: 100%;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13,13,17,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
-    .badge {
-      display: inline-block;
-      background: #1e1e30;
-      border: 1px solid #3d3d5c;
-      border-radius: 999px;
-      padding: 0.25rem 0.9rem;
-      font-size: 0.75rem;
-      color: #9090c0;
-      letter-spacing: 0.05em;
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .nav-dot {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .nav-id {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--t1);
+      font-family: 'SF Mono', ui-monospace, monospace;
+    }
+
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      color: var(--t2);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--t1); }
+
+    /* HERO */
+    .hero {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 7rem 2rem 5.5rem;
+    }
+
+    .hero-role {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
     }
 
     h1 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.1;
-      margin-bottom: 0.4rem;
-    }
-
-    .role {
-      font-size: 1rem;
-      color: #7c7ca8;
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+      color: #fff;
       margin-bottom: 2rem;
     }
 
-    .divider {
-      height: 1px;
-      background: #2e2e42;
-      margin-bottom: 2rem;
+    h1 .en {
+      font-size: 0.42em;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--t3);
+      margin-left: 0.45em;
+      vertical-align: middle;
+      position: relative;
+      top: -0.08em;
     }
 
-    .section-label {
+    h1 .slash {
+      font-size: 0.5em;
+      font-weight: 300;
+      color: var(--accent);
+      margin-left: 0.3em;
+      margin-right: 0.05em;
+      vertical-align: middle;
+      position: relative;
+      top: -0.08em;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--t2);
+      max-width: 42ch;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--r);
+      font-size: 0.85rem; font-weight: 600;
+      text-decoration: none;
+      transition: opacity .15s, transform .12s;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-fill {
+      background: var(--accent);
+      color: #1c0f00;
+    }
+    .btn-fill:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-line {
+      background: transparent;
+      color: var(--t2);
+      border: 1px solid var(--border);
+    }
+    .btn-line:hover { color: var(--t1); border-color: #383854; transform: translateY(-1px); }
+
+    /* SEP */
+    .sep { max-width: 820px; margin: 0 auto; border: none; border-top: 1px solid var(--border); }
+
+    /* SECTION */
+    .sec { max-width: 820px; margin: 0 auto; padding: 4rem 2rem; }
+
+    .sec-title {
       font-size: 0.7rem;
-      letter-spacing: 0.12em;
+      font-weight: 600;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #5c5c80;
-      margin-bottom: 0.75rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      color: var(--t3);
       margin-bottom: 2rem;
     }
 
-    .tag {
-      background: #23233a;
-      border: 1px solid #35355a;
-      border-radius: 8px;
-      padding: 0.35rem 0.8rem;
-      font-size: 0.85rem;
-      color: #b0b0d8;
+    /* ABOUT */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 3rem;
+      align-items: start;
     }
 
-    .contact {
+    .about-text p {
+      font-size: 0.97rem;
+      color: var(--t2);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .meta-box {
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-row:last-child { border-bottom: none; }
+
+    .meta-k {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--t3);
+    }
+    .meta-v {
+      font-size: 0.85rem;
+      color: var(--t1);
+      font-weight: 500;
+      word-break: break-all;
+    }
+    .meta-v a { color: var(--accent); text-decoration: none; }
+    .meta-v a:hover { text-decoration: underline; }
+
+    /* INTERESTS */
+    .int-wrap {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+
+    .int-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1.5rem;
+      align-items: baseline;
+      padding: 1.25rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    .int-row:last-child { border-bottom: none; }
+    .int-row:hover { background: var(--surface); }
+
+    .int-k {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--t1);
+    }
+    .int-v {
+      font-size: 0.88rem;
+      color: var(--t2);
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      color: #7070a8;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: color 0.2s;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
     }
 
-    .contact:hover { color: #a0a0d0; }
+    .contact-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+    .contact-desc { font-size: 0.85rem; color: var(--t2); }
 
-    .contact svg {
-      flex-shrink: 0;
+    .contact-btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--t3);
+    }
+
+    /* MOBILE */
+    @media (max-width: 620px) {
+      h1 { letter-spacing: -0.04em; }
+      .about-layout { grid-template-columns: 1fr; gap: 1.75rem; }
+      .int-row { grid-template-columns: 1fr; gap: 0.25rem; }
+      .sec { padding: 3rem 1.5rem; }
+      .hero { padding: 4rem 1.5rem 3rem; }
+      nav { padding: 0 1.5rem; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">Backend Developer</div>
-    <h1>채민석</h1>
-    <p class="role">백엔드 개발자 지망생</p>
-    <div class="divider"></div>
 
-    <p class="section-label">관심사</p>
-    <div class="tags">
-      <span class="tag">🤖 AI 에이전트</span>
-      <span class="tag">⚡ 바이브코딩</span>
-      <span class="tag">📊 리스크관리</span>
-    </div>
-
-    <p class="section-label">연락처</p>
-    <a class="contact" href="mailto:mins.agents@gmail.com">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-      </svg>
-      mins.agents@gmail.com
-    </a>
+<nav>
+  <div class="nav-brand">
+    <div class="nav-dot"></div>
+    <span class="nav-id">Min0504</span>
   </div>
+  <ul class="nav-links">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#interests">관심사</a></li>
+    <li><a href="#contact">연락처</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-role">Backend Developer</p>
+  <h1>채민석<span class="slash">/</span><span class="en">Minseok Chae</span></h1>
+  <p class="hero-desc">
+    백엔드 개발자를 목표로 공부하고 있습니다. AI 에이전트와 리스크 관리 분야에 관심이 많고, 기술로 세상을 조금 더 나은 곳으로 만드는 것을 목표로 합니다.
+  </p>
+  <div class="hero-btns">
+    <a href="mailto:mins.agents@gmail.com" class="btn btn-fill">이메일 보내기</a>
+    <a href="https://github.com/Min0504" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="sec" id="about">
+  <p class="sec-title">소개</p>
+  <div class="about-layout">
+    <div class="about-text">
+      <p>백엔드 개발자를 목표로 공부하고 있는 채민석입니다. 시스템이 작동하는 원리와 데이터가 흐르는 구조에 깊은 흥미를 느낍니다.</p>
+      <p>AI 에이전트가 실제 업무 흐름을 어떻게 바꿀 수 있는지 탐구하고 있으며, 바이브코딩을 통해 아이디어를 빠르게 코드로 구현하는 방식을 즐깁니다. 장기적으로는 리스크 관리 도메인에서 기술을 활용하는 것이 목표입니다.</p>
+      <p>좋은 서비스 하나가 사람들의 일상을 바꿀 수 있다고 믿습니다. 그런 서비스를 만드는 개발자가 되고 싶습니다.</p>
+    </div>
+    <div class="meta-box">
+      <div class="meta-row">
+        <span class="meta-k">이름</span>
+        <span class="meta-v">채민석</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-k">직무</span>
+        <span class="meta-v">백엔드 개발자 지망</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-k">이메일</span>
+        <span class="meta-v"><a href="mailto:mins.agents@gmail.com">mins.agents@gmail.com</a></span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-k">GitHub</span>
+        <span class="meta-v"><a href="https://github.com/Min0504" target="_blank" rel="noopener">github.com/Min0504</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="sec" id="interests">
+  <p class="sec-title">관심사</p>
+  <div class="int-wrap">
+    <div class="int-row">
+      <div class="int-k">AI 에이전트</div>
+      <div class="int-v">LLM 기반 에이전트가 실제 워크플로우를 자동화하고 의사결정을 보조하는 방식에 관심이 있습니다. 자율적으로 작동하는 시스템이 복잡한 문제를 어떻게 해결하는지 탐구합니다.</div>
+    </div>
+    <div class="int-row">
+      <div class="int-k">바이브코딩</div>
+      <div class="int-v">AI 도구와 함께 아이디어를 빠르게 코드로 구현하는 새로운 개발 방식을 실험하고 있습니다.</div>
+    </div>
+    <div class="int-row">
+      <div class="int-k">리스크 관리</div>
+      <div class="int-v">데이터와 기술로 불확실성을 줄이고, 더 나은 판단을 내릴 수 있도록 돕는 서비스를 만들고 싶습니다.</div>
+    </div>
+    <div class="int-row">
+      <div class="int-k">병렬 처리</div>
+      <div class="int-v">비동기 처리, 멀티스레딩, 분산 시스템 등 여러 작업을 동시에 효율적으로 처리하는 구조를 탐구합니다.</div>
+    </div>
+    <div class="int-row">
+      <div class="int-k">백엔드 개발</div>
+      <div class="int-v">API 설계, 데이터베이스 모델링, 서버 아키텍처 등 서비스의 근간을 만드는 작업에 흥미를 느낍니다.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="sec" id="contact">
+  <div class="contact-box">
+    <div>
+      <p class="contact-title">연락하고 싶으신가요?</p>
+      <p class="contact-desc">이메일이나 GitHub으로 언제든지 연락 주세요.</p>
+    </div>
+    <div class="contact-btns">
+      <a href="mailto:mins.agents@gmail.com" class="btn btn-fill">이메일 보내기</a>
+      <a href="https://github.com/Min0504" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>채민석 &copy; 2026</footer>
+
 </body>
 </html>
