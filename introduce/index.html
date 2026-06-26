@@ -1,0 +1,150 @@
+<!doctype html>
+
+<html class="scroll-smooth" lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>김지훈 자기소개</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      as="style"
+      crossorigin=""
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+      rel="stylesheet"
+    />
+
+    <link href="styles/base.css" rel="stylesheet" />
+    <link href="styles/layout.css" rel="stylesheet" />
+    <link href="styles/instagram.css" rel="stylesheet" />
+    <link href="styles/profile.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="role-board">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div class="text-left">
+            <div class="insta-phone">
+              <div class="insta-topbar">
+                <div class="insta-notch"></div>
+              </div>
+              <div class="insta-card">
+                <div class="insta-header">
+                  <div class="insta-user">
+                    <div class="insta-avatar">
+                      <div class="insta-avatar-inner"></div>
+                    </div>
+                    <div>
+                      <div class="font-bold text-sm">hoon_ground</div>
+                      <div class="text-xs text-gray-500">김지훈</div>
+                    </div>
+                  </div>
+                  <div class="text-lg text-gray-400">...</div>
+                </div>
+                <button
+                  aria-label="사진 좋아요 누르기"
+                  class="insta-photo w-full"
+                  id="insta-photo-btn"
+                  type="button"
+                >
+                  <span class="big-heart" id="big-heart">♥</span>
+                </button>
+                <div class="insta-actions">
+                  <div class="action-left">
+                    <button
+                      aria-label="좋아요"
+                      aria-pressed="false"
+                      class="icon-btn heart-btn"
+                      id="insta-like-btn"
+                      type="button"
+                    >
+                      <i class="action-icon" data-lucide="heart"></i>
+                    </button>
+                    <button aria-label="댓글" class="action-btn" type="button">
+                      <i
+                        class="action-icon flip-x"
+                        data-lucide="message-circle"
+                      ></i>
+                    </button>
+                    <button aria-label="공유" class="action-btn" type="button">
+                      <i class="action-icon rotate-send" data-lucide="send"></i>
+                    </button>
+                  </div>
+                  <button aria-label="북마크" class="action-btn" type="button">
+                    <i class="action-icon" data-lucide="bookmark"></i>
+                  </button>
+                </div>
+                <div
+                  class="mt-3 text-sm text-gray-900 font-bold"
+                  id="insta-like-count"
+                >
+                  좋아요 120개
+                </div>
+                <div class="mt-2 text-sm text-gray-700">
+                  <span class="font-bold">hoon_ground</span>
+                  하트를 눌러주세요!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-left">
+            <span class="intro-kicker">About Me</span>
+            <h1
+              class="mt-5 text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900"
+            >
+              김지훈
+            </h1>
+            <p
+              class="mt-5 text-xl md:text-2xl text-gray-600 font-semibold leading-relaxed"
+            >
+              안녕하세요. <br />
+              프론트엔드 개발을 좋아하고 <br />
+              AI로 생산성 최적화하는 것에 관심이 있는 <br />
+              <strong>김지훈입니다.</strong>
+            </p>
+
+            <div class="mt-8 info-card">
+              <div class="profile-row">
+                <div class="profile-label">생년월일</div>
+                <div class="profile-value">2000. 04. 27</div>
+              </div>
+              <div class="profile-row">
+                <div class="profile-label">MBTI</div>
+                <div class="profile-value">ENFJ</div>
+              </div>
+              <div class="profile-row">
+                <div class="profile-label">관심분야</div>
+                <div class="profile-value">
+                  성장하는 모든 것(헬스, 일기, 웹개발, 경제)
+                  <br />음악듣기 <br />네이버 무협웹툰 보기
+                </div>
+              </div>
+              <div class="profile-row">
+                <div class="profile-label">싫어하는 것</div>
+                <div class="profile-value">비관</div>
+              </div>
+              <div class="profile-row">
+                <div class="profile-label">좌우명</div>
+                <div class="profile-value">
+                  하고 후회하기
+                  <br />
+                  하지 않은 것을 후회하기보다는 하고 후회하자.
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <span class="summary-chip"># Frontend</span>
+              <span class="summary-chip"># AI 최적화</span>
+              <span class="summary-chip"># 성장하기</span>
+              <span class="summary-chip"># ENFJ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="scripts/main.js"></script>
+  </body>
+</html>
