@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me | 95x8x9 Projects</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Profile introduction">
+      <nav class="nav">
+        <a class="brand" href="#top">About Me</a>
+        <div class="nav-links" aria-label="Page sections">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Python Automation · Data Science · Computer Graphics</p>
+          <h1>데이터를 모으고 화면으로 정리하는 개발자</h1>
+          <p class="hero-text">
+            Python으로 반복 업무를 자동화하고, 데이터 기반 예측 모델을 실험하며,
+            WebGL로 화면과 상호작용을 다룹니다. 데이터를 가져오고 가공한 뒤
+            사람이 이해할 수 있는 결과물로 정리하는 작업에 관심이 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">프로젝트 보기</a>
+            <a class="button secondary" href="https://github.com/95x8x9" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="section intro" aria-label="Personal summary">
+        <div>
+          <p class="section-kicker">Profile</p>
+          <h2>필요한 정보를 수집하고, 처리하고, 전달되는 형태까지 고민합니다.</h2>
+        </div>
+        <p>
+          GitHub에는 뉴스, 랭킹, 지원사업, 식약처 검색 결과, 화장품 관련 정보를 다루는
+          Python 자동화 프로젝트들이 쌓여 있습니다. ETRI Human Understanding AI
+          Challenge 모델링 프로젝트에서는 lifelog 데이터 기반 예측 모델을 실험했고,
+          WebGL 과제를 통해 렌더링 파이프라인도 경험했습니다.
+        </p>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <p class="section-kicker">Projects</p>
+          <h2>GitHub에서 확인한 프로젝트</h2>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-number">01</span>
+            <h3>Python 크롤링 자동화</h3>
+            <p>
+              <code>ranking-crawler</code>, <code>support-bussiness-crawler</code>,
+              <code>mfds_crawler</code> 등에서
+              웹 데이터를 수집하고 가공하는 자동화 흐름을 만들었습니다. 반복적으로
+              확인해야 하는 정보를 스크립트로 모으고 실행 가능한 형태로 정리했습니다.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">02</span>
+            <h3>뉴스 리포트 자동화</h3>
+            <p>
+              <code>news-crawler</code>에서 국내외 뉴스의 제목, 링크, 출처를 수집하고 리포트로
+              만드는 흐름을 구현했습니다. 메일 발송, 링크 단축, HTML 본문 생성처럼
+              수집 이후의 전달 방식까지 함께 다뤘습니다.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">03</span>
+            <h3>규제·공공 정보 모니터링</h3>
+            <p>
+              식약처 키워드 검색 결과를 크롤링해 HTML로 가공하고, 신규 게시물 여부를
+              확인해 게시판에 업로드하는 프로젝트를 진행했습니다. 화장품 기업 정보와
+              금지 원료 API 모니터링 프로젝트도 함께 만들었습니다.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">04</span>
+            <h3>ETRI AI Challenge 모델링</h3>
+            <p>
+              DACON 236690 / ETRI Human Understanding AI Challenge에서 스마트폰·워치
+              lifelog 데이터를 바탕으로 수면, 피로, 스트레스 관련 7개 타깃을 예측하는
+              모델을 설계했습니다. LightGBM, XGBoost, subject-history prior,
+              date-neighbor blend, OOF Log-Loss 기반 후보 비교를 진행했습니다.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">05</span>
+            <h3>WebGL 컴퓨터 그래픽스</h3>
+            <p>
+              <code>webgl-computer-graphics-lecture</code>를 통해 JavaScript와 WebGL 기반 그래픽스
+              실습을 진행했습니다. 셰이더, 좌표 변환, 렌더링 파이프라인을 코드로
+              확인하며 시각적 결과를 만드는 과정을 배웠습니다.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">06</span>
+            <h3>Git & GitHub 실습</h3>
+            <p>
+              <code>git-and-github</code>, <code>branch-demo</code>, <code>merge-demo</code>,
+              <code>about-me</code> 저장소를 통해
+              브랜치, 머지, PR, 저장소 관리 흐름을 연습했습니다. 코드를 쓰는 것뿐 아니라
+              변경 이력을 설명 가능하게 남기는 습관을 쌓고 있습니다.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section skills" id="skills">
+        <div class="section-heading">
+          <p class="section-kicker">Skills</p>
+          <h2>프로젝트에서 사용한 기술</h2>
+        </div>
+
+        <div class="skill-list">
+          <span>Python</span>
+          <span>Data Science</span>
+          <span>LightGBM</span>
+          <span>XGBoost</span>
+          <span>Web Crawling</span>
+          <span>API Automation</span>
+          <span>HTML/CSS</span>
+          <span>JavaScript</span>
+          <span>WebGL</span>
+          <span>Git/GitHub</span>
+          <span>Report Automation</span>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2>자동화와 프론트엔드를 연결하는 개발자로 성장하고 있습니다.</h2>
+        </div>
+        <a class="button primary" href="https://github.com/95x8x9" target="_blank" rel="noreferrer">
+          GitHub Profile
+        </a>
+      </section>
+    </main>
+  </body>
+</html>
