@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Profile</title>
+<style>
+  /* ---------- 디자인 토큰 ---------- */
+  :root {
+    --ink:        #0e1116;   /* 본문 텍스트 */
+    --paper:      #e9e4d8;   /* 카드 배경 (따뜻한 종이) */
+    --bg:         #1a1d23;   /* 페이지 배경 */
+    --line:       #c3bcac;   /* 구분선 */
+    --signal:     #ff5b34;   /* 시그널 액센트 (주황) */
+    --signal-dim: #d94a28;
+    --muted:      #6a6557;   /* 보조 텍스트 */
+    --chip:       #d9d3c4;   /* 스킬 칩 배경 */
+    --online:     #2fa84f;   /* 상태 표시등 */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background:
+      radial-gradient(800px 400px at 50% -10%, #2a2e37 0%, transparent 70%),
+      var(--bg);
+    font-family: "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink);
+  }
+
+  /* ---------- 카드 ---------- */
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 28px 28px 26px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.4) inset,
+      0 24px 60px -20px rgba(0,0,0,.6);
+    overflow: hidden;
+  }
+
+  /* 카드 상단 마이크로 라벨 */
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "SFMono-Regular", "Consolas", monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--online);
+    box-shadow: 0 0 0 0 rgba(47,168,79,.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(47,168,79,.5); }
+    70%  { box-shadow: 0 0 0 7px rgba(47,168,79,0); }
+    100% { box-shadow: 0 0 0 0 rgba(47,168,79,0); }
+  }
+
+  /* ---------- 헤더: 아바타 + 이름 ---------- */
+  .head {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .avatar {
+    flex: 0 0 auto;
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -.02em;
+  }
+  .id .codename {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.05;
+  }
+  .id .role {
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: var(--signal-dim);
+    font-weight: 600;
+  }
+
+  /* ---------- 한 줄 소개 ---------- */
+  .bio {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2a2c2e;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+
+  .bio strong {
+    color: var(--signal);
+    font-weight: 700;
+  }
+
+  /* ---------- 스킬 칩 ---------- */
+  .label {
+    font-family: "SFMono-Regular", "Consolas", monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .chip {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  /* ---------- 액션 ---------- */
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: transform .08s ease, background .2s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--signal);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--signal-dim); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+  
+</style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="meta-row">
+      <span class="status"><span class="dot"></span>ONLINE</span>
+    </div>
+
+    <div class="head">
+      <div class="avatar">전</div>
+      <div class="id">
+        <div class="codename">전진욱</div>
+        <div class="role">뚠뚠히 IT 감자</div> 
+      </div>
+    </div>
+
+
+    <p class="bio">
+      이번 Naver AI Agent Challenge에서 <strong> 복습 및 학습하고 멘토링을 통해 어제 보다 더 나은 사람이</strong> 되고 싶습니다!
+    </p>
+
+    <div class="label">Capabilities</div>
+    <div class="chips">
+      <span class="chip">Digital Forensic</span>
+      <span class="chip">Spring Boot</span>
+      <span class="chip">React</span>
+      <span class="chip">ORACLE CLOUD</span>
+      <span class="chip">MYSQL</span>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://zeusec.kr/">My Security Blog</a>
+      <a class="btn btn-ghost" href="https://github.com/jinwooky">GitHub</a>
+    </div>
+  </main>
+</body>
+</html>
