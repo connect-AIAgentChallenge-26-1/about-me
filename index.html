@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiden Park — Agent Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="terminal">
+
+    <header class="terminal__bar">
+      <div class="dots">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="terminal__title">aiden_park.agent — booted</span>
+    </header>
+
+    <section class="boot">
+      <p class="line"><span class="prompt">$</span> whoami</p>
+      <h1 class="name">Aiden Park <span class="cursor">_</span></h1>
+      <p class="tagline">Game Dev Agent / Backend Trainee / Daegu Local</p>
+    </section>
+
+    <section class="stats">
+      <p class="line"><span class="prompt">$</span> cat status.log</p>
+      <ul class="status-list">
+        <li><span class="key">HP</span><span class="bar"><span class="fill fill--hp"></span></span><span class="val">90/100</span></li>
+        <li><span class="key">MP</span><span class="bar"><span class="fill fill--mp"></span></span><span class="val">65/100</span></li>
+        <li><span class="key">FOCUS</span><span class="bar"><span class="fill fill--focus"></span></span><span class="val">80/100</span></li>
+      </ul>
+    </section>
+
+    <section class="inventory">
+      <p class="line"><span class="prompt">$</span> ls ./inventory</p>
+      <div class="grid">
+        <article class="card">
+          <h2>🎮 Roguelike Dev</h2>
+          <p>Unity와 C#으로 던전을 설계 중. Project ABYSS, 한 발자국씩 죽음을 디자인하는 중.</p>
+        </article>
+        <article class="card">
+          <h2>⌨️ Custom Keyboards</h2>
+          <p>타건감을 코드 짜듯 튜닝함. 스위치 하나 바꾸는 것도 디버깅이다.</p>
+        </article>
+        <article class="card">
+          <h2>🏙️ HelloDaegu</h2>
+          <p>대구에 사는 외국인을 위한 플랫폼을 만드는 중. 도시를 백엔드처럼 다시 설계해보는 프로젝트.</p>
+        </article>
+        <article class="card">
+          <h2>🦁 Likelion Backend</h2>
+          <p>서버 너머의 로직을 짜는 법을 배우는 단계. CONTINUE를 누르며 레벨업 중.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote">
+      <p class="line"><span class="prompt">$</span> tail -n 1 diary.txt</p>
+      <blockquote>"죽어도 다시 CONTINUE를 누른다 — 그게 내 플레이 스타일이다."</blockquote>
+    </section>
+
+    <footer class="terminal__footer">
+      <p class="line"><span class="prompt">$</span> contact --show</p>
+      <p class="contact">github.com/Aiden-Park11</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
