@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신서연 | Profile</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #18181f;
+      --surface-2: #1e1e28;
+      --border: #2a2a38;
+      --accent: #7c6af7;
+      --accent-light: #a89ef8;
+      --accent-glow: rgba(124, 106, 247, 0.25);
+      --teal: #22d3c8;
+      --pink: #f472b6;
+      --text: #f0f0f6;
+      --text-muted: #8888a4;
+      --text-dim: #4a4a64;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124, 106, 247, 0.12), transparent),
+        radial-gradient(ellipse 40% 40% at 90% 80%, rgba(34, 211, 200, 0.06), transparent);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(124,106,247,0.5), transparent 50%, rgba(34,211,200,0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--border), 0 0 32px var(--accent-glow);
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      background: #22c55e;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 8px rgba(34,197,94,0.6);
+    }
+
+    .greeting {
+      font-size: 13px;
+      color: var(--accent-light);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .name-en {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--text) 0%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .name-kr {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 5px 14px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(124, 106, 247, 0.35);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-light);
+      letter-spacing: 0.03em;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meta-item span:first-child {
+      font-size: 14px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 24px 0;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    /* ── Education ── */
+    .edu-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .edu-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .edu-info {}
+
+    .edu-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .edu-detail {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── Interests ── */
+    .interests {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .interest-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .interest-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-purple { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+    .dot-teal   { background: var(--teal);   box-shadow: 0 0 6px var(--teal); }
+    .dot-pink   { background: var(--pink);   box-shadow: 0 0 6px var(--pink); }
+
+    /* ── Skills ── */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      padding: 5px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: default;
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .chip-c        { background: rgba(255,165,0,0.08);  border-color: rgba(255,165,0,0.3);  color: #ffb347; }
+    .chip-java     { background: rgba(249,115,22,0.08); border-color: rgba(249,115,22,0.3); color: #fb923c; }
+    .chip-react    { background: rgba(34,211,255,0.08); border-color: rgba(34,211,255,0.3); color: #38bdf8; }
+    .chip-ts       { background: rgba(59,130,246,0.1);  border-color: rgba(59,130,246,0.35); color: #60a5fa; }
+    .chip-python   { background: rgba(250,204,21,0.08); border-color: rgba(250,204,21,0.3);  color: #fbbf24; }
+    .chip-git      { background: rgba(244,63,94,0.08);  border-color: rgba(244,63,94,0.3);   color: #fb7185; }
+
+    /* ── Quote ── */
+    .quote-block {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      position: relative;
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: -2px;
+      left: 16px;
+      font-size: 36px;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+
+    .quote-text {
+      font-size: 13.5px;
+      color: var(--text);
+      font-style: italic;
+      font-weight: 500;
+      padding-top: 8px;
+    }
+
+    /* ── Footer links ── */
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .link-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* ── Subtle animation ── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    .avatar { animation: float 4s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="avatar-wrap">
+      <div class="avatar">👩‍💻</div>
+      <div class="status-dot"></div>
+    </div>
+
+    <p class="greeting">👋 Hello, I'm</p>
+    <h1 class="name-en">Seoyeon Shin</h1>
+    <p class="name-kr">신서연</p>
+
+    <div class="role-badge">
+      <span>🤖</span> AI Agent Developer
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-item"><span>📍</span><span>Daegu, South Korea</span></div>
+      <div class="meta-item"><span>🚀</span><span>Always Learning</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Education -->
+  <div class="section">
+    <p class="section-label">Education</p>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info">
+        <div class="edu-name">경북대학교</div>
+        <div class="edu-detail">컴퓨터학부 · Class of 2023 · Kyungpook National Univ.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interests -->
+  <div class="section">
+    <p class="section-label">💡 Interests</p>
+    <div class="interests">
+      <div class="interest-item">
+        <div class="interest-dot dot-purple"></div>
+        <span>AI Agent &amp; LLM</span>
+      </div>
+      <div class="interest-item">
+        <div class="interest-dot dot-teal"></div>
+        <span>Backend Development</span>
+      </div>
+      <div class="interest-item">
+        <div class="interest-dot dot-pink"></div>
+        <span>Web Development</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <p class="section-label">⚙️ Skills</p>
+    <div class="skills">
+      <span class="skill-chip chip-c">C</span>
+      <span class="skill-chip chip-java">Java</span>
+      <span class="skill-chip chip-react">React</span>
+      <span class="skill-chip chip-ts">TypeScript</span>
+      <span class="skill-chip chip-python">Python</span>
+      <span class="skill-chip chip-git">Git</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Quote -->
+  <div class="quote-block">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">Building useful AI products.</p>
+  </div>
+
+  <!-- Footer Links -->
+  <div class="footer-links">
+    <a class="link-btn" href="#">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.165c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a class="link-btn" href="#">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a class="link-btn" href="#">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>
