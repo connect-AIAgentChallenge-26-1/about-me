@@ -1,0 +1,191 @@
+:root {
+  /* Palette: Midnight Aurora — cool neutrals + indigo primary + controlled teal accent */
+  --rgb-ink: 15, 23, 42;
+  --rgb-body: 71, 85, 105;
+  --rgb-surface: 255, 255, 255;
+  --rgb-light: 248, 250, 252;
+  --rgb-charcoal: 11, 18, 32;
+  --rgb-panel: 17, 24, 39;
+  --rgb-primary: 79, 70, 229;
+  --rgb-primary-hover: 67, 56, 202;
+  --rgb-accent: 15, 118, 110;
+  --rgb-accent-light: 94, 234, 212;
+  --rgb-sky: 147, 197, 253;
+  --rgb-warning: 245, 158, 11;
+
+  --color-bg: #f6f8fb;
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-muted: #64748b;
+  --color-line: rgba(var(--rgb-ink), 0.12);
+  --color-line-strong: rgba(var(--rgb-ink), 0.22);
+  --color-surface: #ffffff;
+  --color-soft: #eef4ff;
+  --color-wash: #e9f7fb;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-accent: #0f766e;
+  --color-accent-light: #5eead4;
+  --color-accent-soft: #ccfbf1;
+  --color-sky: #93c5fd;
+  --color-indigo-soft: #818cf8;
+  --color-bg-tint: #eef4ff;
+  --color-yellow: #f59e0b;
+  --color-charcoal: #0b1220;
+  --color-panel: #111827;
+  --color-light: #f8fafc;
+  --color-light-muted: rgba(var(--rgb-light), 0.72);
+
+  /* Backward-compatible aliases for the existing CSS structure. */
+  --color-green: var(--color-accent);
+  --color-blue: var(--color-primary);
+
+  --gradient-brand: linear-gradient(135deg, var(--color-accent-light), var(--color-indigo-soft));
+  --gradient-dark: linear-gradient(135deg, var(--color-charcoal), var(--color-panel));
+  --shadow-soft: 0 18px 50px rgba(var(--rgb-charcoal), 0.1);
+  --shadow-deep: 0 28px 80px rgba(var(--rgb-charcoal), 0.24);
+  --max-width: 1120px;
+  --space-section: 104px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 116px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--color-ink);
+  background:
+    linear-gradient(180deg, var(--color-bg-tint) 0%, var(--color-bg) 46%, var(--color-surface) 100%);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  word-break: keep-all;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(var(--rgb-primary), 0.48);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 760px;
+  font-size: 4.65rem;
+  font-weight: 900;
+}
+
+h2 {
+  font-size: 2.65rem;
+  font-weight: 860;
+}
+
+h3 {
+  font-size: 1.18rem;
+  font-weight: 820;
+}
+
+p {
+  color: var(--color-body);
+}
+
+::selection {
+  color: var(--color-charcoal);
+  background: rgba(var(--rgb-warning), 0.28);
+}
+
+.skip-link {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--color-surface);
+  background: var(--color-primary);
+  font-weight: 800;
+  transform: translateY(-150%);
+  transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --space-section: 76px;
+  }
+
+  body {
+    font-size: 15px;
+    word-break: normal;
+  }
+
+  html {
+    scroll-padding-top: 136px;
+  }
+
+  h1 {
+    font-size: 2.08rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  h1 {
+    font-size: 1.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
