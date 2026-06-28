@@ -24,8 +24,9 @@
 
 ## 새로 알게 된 것
 
-- CSS 변수로 디자인 토큰 관리하는 법
 - `mix-blend-mode: difference`로 배경 위 헤더 글자색 자동 반전
 - `background-attachment: fixed`로 가벼운 패럴랙스 효과
 - `@keyframes`로 JS 없이 애니메이션 구현
 - System32 내부 파일은 Claude Code로 쓰기 불가 (보호 폴더라 권한 거부 → 작업 폴더를 밖으로 옮겨야 함)
+- 다른 repo에서 fork를 해온 후에 코드 작업 후 기존 upstream repo로 pr을 보내는 작업을 처음 경험
+- 협업 과정에서 git, github 시스템을 제대로 자세히 이해하는 것이 필요하다고 느낌
