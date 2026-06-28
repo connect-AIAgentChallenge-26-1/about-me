@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>박지현 · AI Agent Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #FDFCF7;
+            --text: #1A1A2E;
+            --blue: #5C8EFF;
+            --mint: #B8F0C8;
+            --orange: #F4A261;
+            --gray: #6B7280;
+            --card: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', 'Apple SD Gothic Neo', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(92, 142, 255, 0.12) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(244, 162, 97, 0.10) 0%, transparent 70%);
+            bottom: -80px;
+            left: -80px;
+            border-radius: 50%;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--mint);
+            color: #1A5C35;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 28px;
+            animation: fadeDown 0.6s ease both;
+        }
+
+        .hero-name {
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            animation: fadeDown 0.7s 0.1s ease both;
+        }
+
+        .hero-name span {
+            color: var(--blue);
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--gray);
+            margin-top: 20px;
+            max-width: 480px;
+            animation: fadeDown 0.7s 0.2s ease both;
+        }
+
+        .hero-meta {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 10px;
+            animation: fadeDown 0.7s 0.3s ease both;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 14px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeDown 0.7s 0.4s ease both;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .link-btn.github {
+            background: var(--text);
+            color: #fff;
+        }
+
+        .link-btn.email {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .link-btn.insta {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: #fff;
+        }
+
+        /* ── SCROLL HINT ── */
+        .scroll-hint {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            font-size: 0.78rem;
+            animation: fadeDown 1s 0.8s ease both;
+        }
+
+        .scroll-hint .arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--gray);
+            border-bottom: 2px solid var(--gray);
+            transform: rotate(45deg);
+            animation: bounce 1.6s infinite;
+        }
+
+        /* ── SECTION COMMON ── */
+        section {
+            padding: 90px 24px;
+            max-width: 760px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--blue);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 32px;
+        }
+
+        /* ── SKILLS CLOUD ── */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: default;
+            transition: transform 0.18s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.18s;
+            user-select: none;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .skill-tag.lang {
+            background: #EEF3FF;
+            color: #3B5FCC;
+        }
+
+        .skill-tag.web {
+            background: #FFF4EC;
+            color: #C25A1A;
+        }
+
+        .skill-tag.fw {
+            background: #F0FFF4;
+            color: #1A7A3E;
+        }
+
+        /* ── INTERESTS ── */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .interest-card {
+            background: var(--card);
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+        }
+
+        .interest-card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .interest-card .label {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* ── GOAL ── */
+        .goal-box {
+            background: linear-gradient(135deg, #EEF3FF 0%, #F0FFF4 100%);
+            border-radius: 20px;
+            padding: 36px;
+            border-left: 4px solid var(--blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-box::after {
+            content: '🚀';
+            position: absolute;
+            right: 28px;
+            bottom: 20px;
+            font-size: 3rem;
+            opacity: 0.18;
+        }
+
+        .goal-box p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .goal-box strong {
+            color: var(--blue);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--gray);
+            font-size: 0.85rem;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            width: 48px;
+            height: 3px;
+            background: var(--orange);
+            border-radius: 2px;
+            margin-bottom: 32px;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: rotate(45deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(45deg) translateY(5px);
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 480px) {
+            .hero-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .goal-box {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="badge">✦ AI Agent Challenge 26-1</div>
+        <h1 class="hero-name">박지현</h1>
+        <p class="hero-sub">AI에 관심이 많은, 뭐든지 열심히 하는 개발자</p>
+        <p class="hero-meta">경북대학교 컴퓨터학부 23학번 · parkjihyoun</p>
+        <div class="hero-links">
+            <a class="link-btn github" href="https://github.com/parkjihyoun" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.82.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+                GitHub
+            </a>
+            <a class="link-btn email" href="mailto:jihyoun2002@gmail.com">
+                📧 Email
+            </a>
+            <a class="link-btn insta" href="https://instagram.com/unnhyo" target="_blank">
+                📸 @unnhyo
+            </a>
+        </div>
+        <div class="scroll-hint">
+            <div class="arrow"></div>
+        </div>
+    </div>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <p class="section-label">Tech Stack</p>
+        <h2 class="section-title">기술 스택/h2>
+        <div class="divider"></div>
+        <div class="skills-cloud">
+            <span class="skill-tag lang">Python</span>
+            <span class="skill-tag lang">C</span>
+            <span class="skill-tag lang">C++</span>
+            <span class="skill-tag lang">Java</span>
+            <span class="skill-tag web">JavaScript</span>
+            <span class="skill-tag web">TypeScript</span>
+            <span class="skill-tag web">HTML</span>
+            <span class="skill-tag fw">React</span>
+            <span class="skill-tag fw">Tailwind CSS</span>
+        </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="interests">
+        <p class="section-label">Interests & Hobbies</p>
+        <h2 class="section-title">관심사/취미</h2>
+        <div class="divider"></div>
+        <div class="interests-grid">
+            <div class="interest-card">
+                <div class="icon">🤖</div>
+                <div class="label">AI / ML</div>
+            </div>
+            <div class="interest-card">
+                <div class="icon">🚶‍♀️</div>
+                <div class="label">산책하기</div>
+            </div>
+            <div class="interest-card">
+                <div class="icon">📈</div>
+                <div class="label">자기개발</div>
+            </div>
+            <div class="interest-card">
+                <div class="icon">💻</div>
+                <div class="label">코딩</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOAL -->
+    <section id="goal">
+        <p class="section-label">Goal</p>
+        <h2 class="section-title">이번 챌린지의 다짐</h2>
+        <div class="divider"></div>
+        <div class="goal-box">
+            <p>
+                단순히 코드를 작성하는 것을 넘어, <strong>AI Agent를 직접 설계하고 만들 수 있는 개발자</strong>로 성장하고 싶습니다.<br /><br />
+                매일 주어지는 미션에 최선을 다하고, 4주 후에는 <strong>어제보다 확실히 나아진 나</strong>를 마주하는 것이 목표입니다.
+                포기하지 않고 끝까지 완주하겠습니다. 🔥
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 박지현 · AI Agent Challenge 26-1</p>
+        <p style="margin-top:6px;">Made with 💙 as my first PR</p>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver(
+            entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+            { threshold: 0.15 }
+        );
+        sections.forEach(s => observer.observe(s));
+    </script>
+</body>
+
+</html>
