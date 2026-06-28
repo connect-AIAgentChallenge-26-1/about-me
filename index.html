@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gyuwon Lee — About Me</title>
+  <meta name="description" content="Gyuwon Lee · Coding is my tool, Economics is my logic" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Header: 화면 상단 고정 내비게이션 ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="nav-home">HOME</a>
+      <span class="nav-logo">©Gyuwon Lee</span>
+      <div class="nav-links">
+        <a href="#about">About Me</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== Hero: 첫 화면 (이름 + 한 줄 소개) ===== -->
+  <section id="top" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-name">Gyuwon Lee</h1>
+      <p class="hero-tagline">Coding is my tool, Economics is my logic</p>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== Marquee: 흐르는 키워드 띠 ===== -->
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>• Economics • Vibe Coding • Problem Solving&nbsp;</span>
+      <span>• Economics • Vibe Coding • Problem Solving&nbsp;</span>
+      <span>• Economics • Vibe Coding • Problem Solving&nbsp;</span>
+      <span>• Economics • Vibe Coding • Problem Solving&nbsp;</span>
+    </div>
+  </section>
+
+  <!-- ===== About: 자기소개 + 카드 3개 ===== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">About me</h2>
+        <div class="section-intro">
+          <p>비전공이지만 아이디어를 직접 배포되는 제품까지 만듭니다.</p>
+          <p>빠르게 만들고 → 내놓고 → 다듬습니다.</p>
+        </div>
+      </div>
+
+      <div class="card-grid card-grid--3">
+        <article class="card">
+          <h3 class="card-title">Education</h3>
+          <p class="card-subtitle">학력</p>
+          <p class="card-desc">Seoul National University (22' ~ )
+majoring in Economics</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Qualifications</h3>
+          <p class="card-subtitle">자격</p>
+          <p class="card-desc">CFA Level 1
+금융투자분석사
+투자자산운용사
+ADsP</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Interests</h3>
+          <p class="card-subtitle">관심사</p>
+          <p class="card-desc">Macroeconomics
+Crypto
+Financial engineering
+Vibe coding</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Projects: 대표 프로젝트 3개 ===== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-intro">직접 기획하고 만들어 배포한 프로젝트들입니다.</p>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- ThumbGo -->
+        <article class="project">
+          <div class="project-cover">
+            <img src="assets/thumbgo.webp" alt="ThumbGo" />
+            <div class="project-overlay">
+              <div><span class="overlay-label">문제</span><p>MCN이 유튜브 썸네일을 감으로 고르고, 여러 채널을 통합 관리하기 어렵다.</p></div>
+              <div><span class="overlay-label">접근</span><p>캐시워크식 리워드로 테스터가 썸네일 후보를 고르면 포인트를 지급하고, 그 데이터로 의사결정을 돕는다. 여러 채널을 한 곳에서 관리하는 대시보드를 웹으로 구축.</p></div>
+              <div><span class="overlay-label">결과</span><p>단체 해커톤 1위 수상. 데모 2개 배포 — 에이전시용 대시보드(Web)와 테스터용 앱(App).</p></div>
+            </div>
+          </div>
+          <div class="project-headline">
+            <h3 class="project-title">ThumbGo (썸네일고수)</h3>
+            <span class="project-context">단체 해커톤 · B2B</span>
+          </div>
+          <p class="project-summary">소규모 유튜브 MCN을 위한 썸네일 사전검증 + 다채널 매니지먼트 대시보드.</p>
+          <div class="tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">Prisma</span>
+            <span class="tag">Capacitor</span>
+          </div>
+          <div class="project-links">
+            <a href="https://thumb-go-web.vercel.app/" target="_blank" rel="noopener noreferrer">Web</a>
+            <a href="https://thumb-go-tester-app.vercel.app/" target="_blank" rel="noopener noreferrer">App</a>
+            <a href="https://github.com/gyuwonlee1/ThumbGo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Investment Journal -->
+        <article class="project">
+          <div class="project-cover">
+            <img src="assets/investment_journal.webp" alt="Investment Journal" />
+            <div class="project-overlay">
+              <div><span class="overlay-label">문제</span><p>투자 기록이 흩어지고, 내 투자 의사결정의 약점을 객관적으로 보기 어렵다.</p></div>
+              <div><span class="overlay-label">접근</span><p>yfinance + TradingView 차트에 매매 기록을 표시하고, Gemini API로 투자 근거를 분석해 의사결정의 취약점을 피드백한다.</p></div>
+              <div><span class="overlay-label">결과</span><p>해커톤 출품작. 로그인 · 유저별 기록 · AI 피드백 모아보기 구현.</p></div>
+            </div>
+          </div>
+          <div class="project-headline">
+            <h3 class="project-title">Investment Journal</h3>
+            <span class="project-context">개인 해커톤</span>
+          </div>
+          <p class="project-summary">주가 차트 위에 매매 기록을 남기고, AI가 투자 의사결정을 분석하는 웹앱.</p>
+          <div class="tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">Lightweight Charts</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/gyuwonlee1/investment_journal" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Libri -->
+        <article class="project">
+          <div class="project-cover">
+            <img src="assets/libri.webp" alt="Libri" />
+            <div class="project-overlay">
+              <div><span class="overlay-label">문제</span><p>PDF로 공부할 때 노트가 페이지와 따로 놀아 흩어진다.</p></div>
+              <div><span class="overlay-label">접근</span><p>좌측 PDF 뷰어를 스크롤해 페이지가 넘어가면, 우측에 그 페이지에 연동된 Markdown 문서를 편집한다. 노트를 병합해 내보낼 수 있고 데이터는 로컬에 저장된다.</p></div>
+              <div><span class="overlay-label">결과</span><p>v0.1.2 Beta 배포. Windows 다운로드 제공.</p></div>
+            </div>
+          </div>
+          <div class="project-headline">
+            <h3 class="project-title">Libri</h3>
+            <span class="project-context">개인 개발 · 배포</span>
+          </div>
+          <p class="project-summary">PDF 페이지와 1:1로 연동되는 Markdown 에디터를 갖춘 Windows 데스크탑 앱.</p>
+          <div class="tags">
+            <span class="tag">Tauri</span>
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">BlockNote</span>
+            <span class="tag">react-pdf</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/gyuwonlee1/Libri-releases/releases" target="_blank" rel="noopener noreferrer">다운로드 (Windows)</a>
+            <a href="https://github.com/gyuwonlee1/Libri-releases" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills: 기술 스택 카드 4개 ===== -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-intro">AI를 적극 활용해 기획부터 프론트·백엔드·배포까지 직접 끝냅니다.</p>
+      </div>
+
+      <div class="card-grid card-grid--4">
+        <article class="card">
+          <h3 class="card-title">AI Tools</h3>
+          <p class="card-subtitle">AI 협업</p>
+          <p class="card-desc">Claude Code
+Codex
+Figma</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Languages</h3>
+          <p class="card-subtitle">언어</p>
+          <p class="card-desc">Python
+JavaScript</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Frameworks</h3>
+          <p class="card-subtitle">프레임워크</p>
+          <p class="card-desc">Next.js
+React
+Tauri
+Tailwind CSS</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Backend &amp; AI</h3>
+          <p class="card-subtitle">백엔드 · AI</p>
+          <p class="card-desc">Supabase
+OAuth
+Gemini API
+OpenAI API
+Vercel
+Git</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact: 이메일 ===== -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <p class="contact-label">Get in touch</p>
+      <a class="contact-email" href="mailto:gyuwon218@snu.ac.kr">gyuwon218@snu.ac.kr</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">©2026 Gyuwon Lee</span>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/gyyuuu____?igsh=bWlheW1sc29ydDJ4&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://github.com/gyuwonlee1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:gyuwon218@snu.ac.kr">Email</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
