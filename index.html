@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent Challenge 자기소개</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5ef;
+      --ink: #22242a;
+      --muted: #626977;
+      --line: #d9d2c3;
+      --panel: #fffdf7;
+      --accent: #176b87;
+      --accent-2: #c84b31;
+      --soft: #e8f1ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(23, 107, 135, 0.08), transparent 38%),
+        linear-gradient(300deg, rgba(200, 75, 49, 0.08), transparent 42%),
+        var(--bg);
+    }
+
+    main {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero,
+    .profile {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 247, 0.88);
+      box-shadow: 0 24px 70px rgba(48, 42, 34, 0.08);
+    }
+
+    .hero {
+      padding: clamp(28px, 5vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .summary {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      line-height: 1.8;
+    }
+
+    .profile {
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 210px 1fr;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 210px;
+      background:
+        linear-gradient(135deg, rgba(23, 107, 135, 0.92), rgba(24, 92, 88, 0.86)),
+        #176b87;
+      overflow: hidden;
+    }
+
+    .visual::before,
+    .visual::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255, 253, 247, 0.42);
+      border-radius: 50%;
+    }
+
+    .visual::before {
+      width: 210px;
+      height: 210px;
+      left: 28px;
+      top: 26px;
+    }
+
+    .visual::after {
+      width: 120px;
+      height: 120px;
+      right: 34px;
+      bottom: 24px;
+    }
+
+    .node {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fffdf7;
+      box-shadow: 0 0 0 8px rgba(255, 253, 247, 0.14);
+    }
+
+    .node:nth-child(1) {
+      left: 82px;
+      top: 76px;
+    }
+
+    .node:nth-child(2) {
+      left: 196px;
+      top: 128px;
+    }
+
+    .node:nth-child(3) {
+      right: 74px;
+      top: 86px;
+    }
+
+    .line {
+      position: absolute;
+      height: 2px;
+      transform-origin: left center;
+      background: rgba(255, 253, 247, 0.58);
+    }
+
+    .line.one {
+      width: 125px;
+      left: 92px;
+      top: 84px;
+      transform: rotate(24deg);
+    }
+
+    .line.two {
+      width: 132px;
+      right: 80px;
+      top: 96px;
+      transform: rotate(160deg);
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .fact {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .label {
+      margin: 0 0 8px;
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .fact p {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100% - 24px, 560px);
+        padding: 28px 0;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 36px;
+      }
+
+      h1 {
+        max-width: 8ch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro" aria-label="AI Agent Challenge 자기소개">
+      <article class="hero">
+        <div>
+          <p class="eyebrow">AI Agent Challenge Warm-up</p>
+          <h1>안녕하세요.</h1>
+          <p class="summary">
+            신중하게 생각하고, 오래 고민하며, 더 나은 답을 찾는 과정을 좋아합니다.
+            이번 챌린지에서는 인공지능을 직접 기획하고 배포하는 경험을 통해 한 걸음 더 성장하고 싶습니다.
+          </p>
+        </div>
+      </article>
+
+      <aside class="profile" aria-label="자기소개 상세 정보">
+        <div class="visual" aria-hidden="true">
+          <span class="node"></span>
+          <span class="node"></span>
+          <span class="node"></span>
+          <span class="line one"></span>
+          <span class="line two"></span>
+        </div>
+        <div class="content">
+          <section class="fact">
+            <p class="label">성격</p>
+            <p>신중하고 생각이 많습니다.</p>
+          </section>
+          <section class="fact">
+            <p class="label">꿈</p>
+            <p>인공지능 발전에 기여할 수 있는 사람이 되는 것입니다.</p>
+          </section>
+          <section class="fact">
+            <p class="label">참가 이유</p>
+            <p>실제로 AI agent를 기획하고 배포까지의 과정을 경험하고 싶어서 참가했습니다.</p>
+          </section>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
