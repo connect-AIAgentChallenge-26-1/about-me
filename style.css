@@ -1,0 +1,283 @@
+body {
+  outline: 20px solid red !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff7e8;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 196, 120, 0.18), transparent 26%),
+    radial-gradient(circle at 85% 12%, rgba(136, 100, 255, 0.16), transparent 28%),
+    linear-gradient(135deg, #14100f, #241a18 45%, #111018);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.game-window {
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+  padding: 22px;
+  border: 1px solid rgba(255, 220, 170, 0.28);
+  border-radius: 30px;
+  background: rgba(22, 18, 18, 0.78);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.45),
+    inset 0 0 40px rgba(255, 205, 143, 0.05);
+  animation: fadeIn 0.7s ease both;
+}
+
+.profile-panel,
+.info-panel {
+  border: 1px solid rgba(255, 220, 170, 0.22);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 244, 222, 0.09), rgba(255, 244, 222, 0.035));
+}
+
+.profile-panel {
+  padding: 26px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* 이미지 크기 줄이고, 원형 대신 게임 프로필 카드 느낌 */
+.profile-frame {
+  width: 156px;
+  height: 156px;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 213, 157, 0.95), rgba(142, 92, 54, 0.45));
+  box-shadow:
+    0 0 0 7px rgba(255, 219, 171, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.28);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-frame:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 7px rgba(255, 219, 171, 0.1),
+    0 22px 48px rgba(0, 0, 0, 0.38);
+}
+
+.profile-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 20px;
+  background: #fffaf2;
+}
+
+.status-label {
+  margin: 24px 0 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #ffd89b;
+  background: rgba(255, 216, 155, 0.12);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+}
+
+.role {
+  margin: 8px 0 22px;
+  color: #d6c5ad;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.level-box {
+  width: 100%;
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.level-box span {
+  display: block;
+  margin-bottom: 9px;
+  color: #ffd89b;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.level-bar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.level-progress {
+  width: 68%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffb86b, #ffe1a6);
+  animation: growBar 1s ease both;
+}
+
+.info-panel {
+  padding: 40px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-panel::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: -90px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 216, 155, 0.08);
+}
+
+.small-title {
+  margin: 0 0 12px;
+  color: #ffd89b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.18;
+}
+
+.description {
+  max-width: 680px;
+  margin: 0;
+  color: #dccdb8;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.skill-area {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.skill-card {
+  min-height: 150px;
+  padding: 20px;
+  border: 1px solid rgba(255, 220, 170, 0.18);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.055);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 216, 155, 0.1);
+  border-color: rgba(255, 216, 155, 0.38);
+}
+
+.skill-icon {
+  font-size: 28px;
+}
+
+.skill-card h3 {
+  margin: 14px 0 8px;
+  font-size: 21px;
+}
+
+.skill-card p {
+  margin: 0;
+  color: #cbbba8;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.github-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 21px;
+  border-radius: 999px;
+  color: #201612;
+  background: linear-gradient(135deg, #ffd89b, #ffb86b);
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 12px 30px rgba(255, 184, 107, 0.24);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.github-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(255, 184, 107, 0.34);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes growBar {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 68%;
+  }
+}
+
+@media (max-width: 860px) {
+  body {
+    padding: 20px;
+  }
+
+  .game-window {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-panel {
+    min-height: auto;
+  }
+
+  .level-box {
+    margin-top: 8px;
+  }
+
+  .info-panel {
+    padding: 32px 24px;
+  }
+
+  .skill-area {
+    grid-template-columns: 1fr;
+  }
+}
