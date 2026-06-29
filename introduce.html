@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduce Me</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+            color: #111827;
+        }
+        .page {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .hero {
+            padding: 40px;
+        }
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 2.6rem;
+            letter-spacing: -0.05em;
+        }
+        .hero p {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #475569;
+        }
+        .content {
+            display: grid;
+            gap: 32px;
+            padding: 0 40px 40px;
+        }
+        .profile {
+            display: grid;
+            gap: 20px;
+        }
+        .profile-item {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            padding: 16px 20px;
+            border-radius: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .profile-item strong {
+            min-width: 90px;
+            color: #334155;
+            font-weight: 700;
+        }
+        .profile-item span {
+            color: #0f172a;
+            font-size: 1rem;
+        }
+        .summary {
+            padding: 24px 28px;
+            border-radius: 22px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+        }
+        .summary h2 {
+            margin: 0 0 14px;
+            font-size: 1.6rem;
+        }
+        .summary p {
+            margin: 0;
+            line-height: 1.8;
+            color: #334155;
+        }
+        .note {
+            margin-top: 22px;
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+        .code-block {
+            margin-top: 20px;
+            padding: 18px;
+            background: #0f172a;
+            border-radius: 18px;
+            overflow-x: auto;
+            color: #f8fafc;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        @media (max-width: 720px) {
+            .page {
+                padding: 24px 16px;
+            }
+            .card {
+                border-radius: 20px;
+            }
+            .hero,
+            .content {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            <section class="hero">
+                <h1>안녕하세요, 만나서 반갑습니다.</h1>
+                <p>간단히 제 소개를 확인해보세요.</p>
+            </section>
+            <div class="content">
+                <div class="profile">
+                    <div class="profile-item"><strong>이름</strong><span>안대희</span></div>
+                    <div class="profile-item"><strong>대학교</strong><span>전북대학교</span></div>
+                    <div class="profile-item"><strong>학과</strong><span>컴퓨터공학부</span></div>
+                    <div class="profile-item"><strong>학년</strong><span>3학년</span></div>
+                </div>
+                <div class="summary">
+                    <h2>한줄소개</h2>
+                    <p>성장하는 개발자를 꿈꾸며, 새로운 도전을 즐기는 학생입니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
