@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이영민 | 포트폴리오</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; 
+            color: #f8fcfc;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            background-color: #334155;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #38bdf8; /* 포인트 스카이 블루 */
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        /* --- 섹션 공통 스타일 --- */
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #f1f5f9;
+            margin-bottom: 15px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 10px;
+        }
+
+        p.intro-text {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        /* --- 리스트/카드 형태 스타일 --- */
+        .info-list, .project-list {
+            list-style: none;
+        }
+
+        .info-list li, .project-item {
+            background-color: #1e293b;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #334155;
+        }
+
+        .info-list li strong {
+            color: #38bdf8;
+            margin-right: 10px;
+        }
+
+        .project-item h3 {
+            font-size: 1.2rem;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+
+        .project-item p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* --- 푸터 (연락처 등) --- */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="profile-img">👨‍💻</div>
+            <h1>이영민</h1>
+            <p>부산대학교 정보컴퓨터공학과 (3학년)</p>
+        </header>
+
+        <section>
+            <h2>About Me</h2>
+            <p class="intro-text">
+                안녕하세요! 효율적인 코드와 새로운 기술에 관심이 많은 이영민입니다. <br>
+                현재 대학교 3학년으로 전공 지식을 깊게 다지며 다양한 프로젝트에 도전하고 있습니다.
+            </p>
+        </section>
+
+        <section>
+            <h2>Information</h2>
+            <ul class="info-list">
+                <li><strong>소속</strong> 부산대학교 공과대학 정보컴퓨터공학과</li>
+                <li><strong>학년</strong> 3학년 (재학 중)</li>
+                <li><strong>관심 분야</strong> 웹 개발 (Frontend / Backend), 알고리즘, 인공지능</li>
+                <li><strong>기술 스택</strong> Python , C/C++ , FastAPI(원하는 대로 수정!)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="project-list">
+                <div class="project-item">
+                    <h3>여행 다이어리 어플 </h3>
+                    <p>Gemini와 Kotlin을 이용한 여행 다이어리와 AI플래너 어플</p>
+                </div>
+               
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 이영민. All rights reserved.</p>
+            <p style="margin-top: 10px;">
+                <a href="mailto:your-email@pusan.ac.kr">Email</a> | 
+                <a href="https://github.com/your-username" target="_blank">GitHub</a>
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
