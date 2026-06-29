@@ -1,0 +1,414 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #f4f7fc;
+  color: #0f172a;
+  font-family: "SUIT", sans-serif;
+}
+
+.page {
+  width: min(920px, 92%);
+  margin: 36px auto 80px;
+  padding: 48px;
+  background: #ffffff;
+  border: 1px solid #e8eef8;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(27, 43, 78, 0.1);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-bottom: 56px;
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+h1 {
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: #374151;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.blue-line {
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #4777f5;
+  border-radius: 999px;
+  margin-top: 24px;
+}
+
+.section {
+  margin-top: 42px;
+  scroll-margin-top: 40px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-title svg {
+  width: 26px;
+  height: 26px;
+  color: #4777f5;
+}
+
+.section-title h2 {
+  font-size: 25px;
+  color: #0f1b4c;
+}
+
+.box {
+  border: 1px solid #dce7fb;
+  border-radius: 20px;
+  background: #f8fbff;
+  padding: 26px;
+}
+
+.about-box p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #26324d;
+  margin-bottom: 14px;
+}
+
+.about-box p:last-child {
+  margin-bottom: 0;
+}
+
+.profile-box {
+  display: grid;
+  gap: 0;
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5eaf3;
+}
+
+.profile-row:first-child {
+  padding-top: 0;
+}
+
+.profile-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.profile-row span {
+  color: #4777f5;
+  font-weight: 800;
+}
+
+.profile-row strong {
+  color: #1f2937;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.hobby-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.hobby-box article {
+  padding: 0 22px;
+  border-right: 1px solid #dce7fb;
+}
+
+.hobby-box article:first-child {
+  padding-left: 0;
+}
+
+.hobby-box article:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.hobby-box svg {
+  width: 28px;
+  height: 28px;
+  color: #4777f5;
+  margin-bottom: 12px;
+}
+
+.hobby-box h3 {
+  font-size: 18px;
+  color: #0f1b4c;
+  margin-bottom: 10px;
+}
+
+.hobby-box p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+.motto-box {
+  text-align: center;
+  position: relative;
+}
+
+.motto-box p {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f1b4c;
+  margin-bottom: 12px;
+}
+
+.motto-box span {
+  color: #4777f5;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #9bb7ff;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+.motto-box small {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.contact-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #e5eaf3;
+  border-radius: 18px;
+  background: #f8fbff;
+  padding: 18px;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #eef4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.contact-icon:hover {
+  transform: translateY(-2px);
+  background: #e2ebff;
+}
+
+.contact-icon i {
+  font-size: 23px;
+}
+
+.contact-icon .fa-envelope {
+  color: #4777f5;
+}
+
+.contact-icon .fa-instagram {
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-icon .fa-github {
+  color: #181717;
+}
+
+.contact-item strong {
+  display: block;
+  color: #174ea6;
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.contact-item span {
+  display: block;
+  color: #374151;
+  font-size: 14px;
+}
+
+/* 오른쪽 네비게이션 */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  right: 34px;
+  transform: translateY(-50%);
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 14px;
+  border-radius: 18px;
+  transition: 0.2s;
+}
+
+.side-nav:hover {
+  background: #ffffff;
+  border: 1px solid #e5eaf3;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 150px;
+  height: 28px;
+
+  color: #64748b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #cfd8e8;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  position: absolute;
+  left: 0;
+  right: 24px;
+
+  text-align: left;
+  opacity: 0;
+  pointer-events: auto;
+  transition: 0.2s;
+}
+
+.side-nav:hover .nav-text {
+  opacity: 1;
+}
+
+.nav-link:hover .nav-dot,
+.nav-link.active .nav-dot {
+  background: #4777f5;
+  transform: scale(1.2);
+}
+
+.nav-link.active .nav-text {
+  color: #174ea6;
+  font-weight: 800;
+}
+
+.nav-link.active .nav-text::before {
+  content: "✔ ";
+}
+
+/* 카드 안 오른쪽 아래 문구 */
+.footer {
+  margin-top: 90px;
+  min-height: 180px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.footer p {
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 32px 24px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 44px;
+  }
+
+  .profile-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .hobby-box {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hobby-box article {
+    padding: 0;
+    border-right: none;
+    border-bottom: 1px solid #dce7fb;
+    padding-bottom: 22px;
+  }
+
+  .hobby-box article:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    display: none;
+  }
+}
