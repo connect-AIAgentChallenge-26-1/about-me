@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Me</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="페이지 상단">
+      <a class="brand" href="#top" aria-label="About Me 홈">About Me</a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#interests">관심 분야</a>
+        <a href="#direction">학습 방향</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <p class="eyebrow">Chonnam National University</p>
+          <h1 id="hero-title">전남대학교 소프트웨어공학과 학생</h1>
+          <p class="hero__description">
+            백엔드, AI, 클라우드 분야에 관심을 가지고 개발자가 되기 위해 꾸준히 공부하고 있습니다.
+          </p>
+          <div class="hero__tags" aria-label="주요 관심 키워드">
+            <span>Backend</span>
+            <span>AI</span>
+            <span>Cloud</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-band" aria-label="짧은 소개">
+        <div class="intro-band__inner">
+          <p>
+            안정적인 서버 구조를 이해하고, AI 기능을 실제 서비스에 연결하며, 클라우드 환경에서 배포와 운영을 경험하는
+            개발자로 성장하는 것이 목표입니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="interests" aria-labelledby="interests-title">
+        <div class="section__header">
+          <p class="eyebrow">Focus Area</p>
+          <h2 id="interests-title">관심 분야</h2>
+        </div>
+
+        <div class="focus-layout">
+          <div class="segmented-control" role="group" aria-label="관심 분야 선택">
+            <button class="segment is-active" type="button" aria-pressed="true" data-focus="backend">
+              Backend
+            </button>
+            <button class="segment" type="button" aria-pressed="false" data-focus="ai">AI</button>
+            <button class="segment" type="button" aria-pressed="false" data-focus="cloud">Cloud</button>
+          </div>
+
+          <article class="focus-panel" aria-live="polite">
+            <p class="focus-panel__label" id="focus-label">Backend</p>
+            <h3 id="focus-title">서비스를 지탱하는 서버 개발</h3>
+            <p id="focus-description">
+              API 설계, 데이터 모델링, 인증과 권한처럼 사용자가 직접 보지 않아도 서비스 품질을 결정하는 기반을
+              공부하고 있습니다.
+            </p>
+            <ul class="focus-list" id="focus-list">
+              <li>REST API와 서버 구조 이해</li>
+              <li>데이터베이스 설계와 쿼리 최적화</li>
+              <li>안정적인 인증 흐름 학습</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="direction" aria-labelledby="direction-title">
+        <div class="section__header">
+          <p class="eyebrow">Growth Direction</p>
+          <h2 id="direction-title">학습 방향</h2>
+        </div>
+
+        <div class="direction-grid">
+          <article class="direction-card">
+            <span class="direction-card__number">01</span>
+            <h3>기초를 단단하게</h3>
+            <p>자료구조, 네트워크, 운영체제, 데이터베이스처럼 개발의 기반이 되는 개념을 꾸준히 정리합니다.</p>
+          </article>
+          <article class="direction-card">
+            <span class="direction-card__number">02</span>
+            <h3>작게 만들고 개선하기</h3>
+            <p>작은 기능부터 직접 구현하고, 코드 품질과 사용자 경험을 함께 개선하는 연습을 합니다.</p>
+          </article>
+          <article class="direction-card">
+            <span class="direction-card__number">03</span>
+            <h3>배포까지 경험하기</h3>
+            <p>클라우드 환경에 서비스를 올리고, 로그와 모니터링을 보며 운영 관점까지 익히고 있습니다.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Backend · AI · Cloud를 배우며 성장 중입니다.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
