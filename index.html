@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Soyun Park — AI Agent Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="leaf">🍵</span> 박소윤</div>
+      <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#work">WORK</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="hi"><span class="wave">👋</span> Hi there!</p>
+          <h1>저는 박소윤이에요</h1>
+          <span class="pill">AI Agent Engineer · Researcher</span>
+          <p class="lead">LLM 기반 AI 에이전트를 만들고, 실제 태스크에서 어디서 왜 실패하는지 분석해 성능을 끌어올립니다. 만드는 일과 검증하는 일을 함께합니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">작업물 보기 →</a>
+            <a class="btn btn-ghost" href="#contact">연락하기</a>
+          </div>
+        </div>
+        <div class="avatar-card">
+          <div class="mono-tile">
+            <div class="row"><span class="k">role&nbsp;&nbsp;:</span> AI Agent Engineer</div>
+            <div class="row"><span class="k">field :</span> LLM · Multi-Agent · RAG</div>
+            <div class="row"><span class="k">at&nbsp;&nbsp;&nbsp;&nbsp;:</span> CNU DataNetwork Lab</div>
+            <div class="row"><span class="k">status:</span> building<span class="blink2"></span></div>
+          </div>
+          <div class="avatar-stats">
+            <div class="stat"><div class="num">2</div><div class="lab">논문 (KCC·Interspeech)</div></div>
+            <div class="stat"><div class="num">75%</div><div class="lab">에이전트 성공률 달성</div></div>
+            <div class="stat"><div class="num">3+</div><div class="lab">AI Agent 프로젝트</div></div>
+            <div class="stat"><div class="num">∞</div><div class="lab">배우는 중</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WHAT I DO -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-center reveal">
+        <h2>What I Do</h2>
+        <div class="underline"></div>
+        <p class="sub">에이전트를 만들고, 데이터를 다루고, 결과를 검증합니다.</p>
+      </div>
+      <div class="cards3">
+        <div class="card reveal">
+          <div class="ico">🤖</div>
+          <h3>AI Agent 개발</h3>
+          <p>LLM 기반 멀티 에이전트를 설계하고, 도구 사용·태스크 수행 흐름을 구현합니다.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">🔬</div>
+          <h3>파인튜닝 & 평가</h3>
+          <p>QLoRA로 로컬 모델을 튜닝하고, 태스크 단위 평가와 실패 유형 분석으로 성능을 개선합니다.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico">🧩</div>
+          <h3>RAG & 파이프라인</h3>
+          <p>STT·OCR·임베딩을 결합한 검색 증강 파이프라인을 구축해 실제 데이터에 적용합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="key">const</span> soyun = {
+  major:   <span class="str">"컴퓨터융합학부"</span>,
+  minor:   <span class="str">"클라우드"</span>,
+  lab:     <span class="str">"데이터네트워크 연구실"</span>,
+  loves:   [<span class="str">"agents"</span>, <span class="str">"eval"</span>],
+  motto:   <span class="str">"왜 실패하는지 파고들기"</span>,
+};</pre>
+        </div>
+        <div class="reveal">
+          <h2>About Me</h2>
+          <p class="body">충남대학교 컴퓨터융합학부에서 클라우드를 부전공하며, 데이터네트워크 연구실에서 LLM·AI Agent를 연구하는 학부연구생입니다. 모델을 학습시키는 데서 멈추지 않고, 에이전트가 실제로 어디서 막히는지 끝까지 들여다보는 걸 좋아합니다.</p>
+          <ul class="checks">
+            <li><span class="box">✓</span> LLM Agent · Multi-Agent 시스템 개발</li>
+            <li><span class="box">✓</span> QLoRA 파인튜닝 · 평가 프레임워크 설계</li>
+            <li><span class="box">✓</span> RAG · STT · OCR 파이프라인 구축</li>
+            <li><span class="box">✓</span> KCC 2026 채택 · Interspeech 2026 제출</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-center reveal">
+        <h2>Portfolio</h2>
+        <div class="underline"></div>
+        <p class="sub">최근에 만들고 연구한 것들이에요.</p>
+      </div>
+      <div class="port-grid">
+        <article class="port reveal">
+          <span class="badge2">KCC 2026</span>
+          <div class="thumb"><span class="glyph">🤖</span></div>
+          <div class="body">
+            <span class="tag-mini">MULTI-AGENT</span>
+            <h3>CNU AI Agent</h3>
+            <p>대학도서관 웹사이트를 자연어로 탐색하는 멀티 에이전트. 100개 태스크 평가로 성공률 45% → 75% 개선.</p>
+            <div class="chips"><span class="chip">Qwen2.5-VL-32B</span><span class="chip">QLoRA</span><span class="chip">Gemini 2.5</span></div>
+          </div>
+        </article>
+
+        <article class="port reveal">
+          <div class="thumb"><span class="glyph">📚</span></div>
+          <div class="body">
+            <span class="tag-mini">RAG</span>
+            <h3>AI Agent for Professors</h3>
+            <p>강의 PDF·음성을 동기화하고 RAG로 질의응답하는 에이전트. 5종 동기화 알고리즘 비교 실험.</p>
+            <div class="chips"><span class="chip">faster-whisper</span><span class="chip">BGE-M3</span></div>
+          </div>
+        </article>
+
+        <article class="port reveal">
+          <span class="badge2">Interspeech 2026</span>
+          <div class="thumb"><span class="glyph">🎙️</span></div>
+          <div class="body">
+            <span class="tag-mini">AUDIO · NLP</span>
+            <h3>Radio Broadcast Analysis</h3>
+            <p>장시간 라디오 방송을 역할 기반으로 구조화. 30일치 데이터에서 블록 탐지 F1 0.88–0.91.</p>
+            <div class="chips"><span class="chip">WhisperX</span><span class="chip">Pyannote</span><span class="chip">GPT-4o</span></div>
+          </div>
+        </article>
+
+        <article class="port reveal">
+          <div class="thumb"><span class="glyph">💥</span></div>
+          <div class="body">
+            <span class="tag-mini">HACKATHON</span>
+            <h3>PUNCH HOLE</h3>
+            <p>AI 감정 정산 소셜 플랫폼. Build with AI Hackathon 2026 in Daejeon (GDG) 참가작.</p>
+            <div class="chips"><span class="chip">React</span><span class="chip">Gemini API</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="port-cta reveal">
+        <a class="btn btn-primary" href="https://github.com/soyun11" target="_blank" rel="noopener">GitHub에서 더 보기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec skills">
+    <div class="wrap">
+      <div class="sec-center reveal">
+        <h2>Skills</h2>
+        <div class="underline"></div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill reveal">
+          <div class="ico">🧠</div>
+          <h4>LLM / AI</h4>
+          <div class="list">Python · PyTorch<br>HuggingFace · OpenAI</div>
+        </div>
+        <div class="skill reveal">
+          <div class="ico">⚙️</div>
+          <h4>Agent / RAG</h4>
+          <div class="list">QLoRA · BGE-M3<br>faster-whisper</div>
+        </div>
+        <div class="skill reveal">
+          <div class="ico">🌐</div>
+          <h4>Backend / Web</h4>
+          <div class="list">TypeScript · FastAPI<br>Next.js · SQLite</div>
+        </div>
+        <div class="skill reveal">
+          <div class="ico">🛠️</div>
+          <h4>Tools</h4>
+          <div class="list">Git · GitHub<br>Linux · Docker</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" id="contact">
+    <div class="wrap reveal">
+      <h2>함께 만들 게 있다면, 언제든지 환영이에요.</h2>
+      <p>AI Agent, 연구, 사이드 프로젝트 무엇이든 좋아요.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:567654@naver.com">이메일 보내기 →</a>
+        <a class="btn btn-ghost" href="https://github.com/soyun11" target="_blank" rel="noopener">GitHub 방문</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand"><span class="leaf">🍵</span> 박소윤 · Soyun Park</div>
+          <span class="pill">AI Agent Engineer & Researcher</span>
+        </div>
+        <div class="foot-links">
+          <a href="mailto:567654@naver.com"><span class="fi">✉️</span> 567654@naver.com</a>
+          <a href="https://github.com/soyun11" target="_blank" rel="noopener"><span class="fi">🐙</span> github.com/soyun11</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>connect-AIAgentChallenge-26-1 / about-me</span>
+        <span>© 2026 Soyun Park. Built with vanilla HTML & CSS.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4 * 0.06) + 's';
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
