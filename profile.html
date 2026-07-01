@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>류진환 · Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B1D22;
+    --ink-soft: #4A4A46;
+    --paper: #F7F3EA;
+    --paper-line: #DEDACB;
+    --bg: #10131A;
+    --bg-grid: #1B202B;
+    --signal: #2BAF7D;
+    --signal-dim: rgba(43, 175, 125, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--paper-line);
+    border-radius: 4px;
+    padding: 36px 40px 32px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--signal) 0 10px,
+      transparent 10px 20px
+    );
+    border-radius: 4px 4px 0 0;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    margin-bottom: 26px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--signal);
+    font-weight: 500;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 4px var(--signal-dim);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-dot { animation: none; }
+  }
+
+  .name {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 10px;
+  }
+
+  .tagline {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--paper-line);
+    margin: 0 0 20px;
+  }
+
+  .bio {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--ink);
+    margin: 0 0 26px;
+  }
+
+  .specs {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    row-gap: 12px;
+    column-gap: 14px;
+    font-size: 13.5px;
+  }
+
+  .specs dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-top: 2px;
+  }
+
+  .specs dd {
+    margin: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink);
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 30px 24px 26px; }
+    .name { font-size: 34px; }
+    .specs { grid-template-columns: 72px 1fr; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="eyebrow">
+      <span>PROFILE</span>
+      <span class="status"><span class="status-dot"></span>ACTIVE</span>
+    </div>
+
+    <h1 class="name">류진환</h1>
+    <p class="tagline">호기심에서 출발해, 구조로 완성하는 개발자</p>
+
+    <hr class="divider">
+
+    <p class="bio">
+      컴퓨터공학을 공부하며, 5인 팀 프로젝트에서 시스템 설계를 도맡아왔습니다.
+      궁금한 건 직접 구조로 풀어내야 직성이 풀리고, AI는 대신 짜주는 도구가 아니라
+      함께 고민하는 사고 파트너로 씁니다.
+    </p>
+
+    <hr class="divider">
+
+    <dl class="specs">
+      <dt>소속</dt>
+      <dd>전남대학교</dd>
+      <dt>스택</dt>
+      <dd>Java · Spring Boot · React</dd>
+      <dt>관심사</dt>
+      <dd>시스템 설계 · AI Native</dd>
+    </dl>
+  </div>
+
+</body>
+</html>
