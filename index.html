@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>경하영 | About Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e10;
+      --surface: #16161a;
+      --border: #2a2a2e;
+      --accent: #7fd8be;
+      --accent-dim: #2a4f46;
+      --text-primary: #f0ede8;
+      --text-secondary: #888;
+      --text-muted: #555;
+      --serif: 'Noto Serif KR', serif;
+      --sans: 'Noto Sans KR', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 24px 120px;
+    }
+
+    /* ── hero ── */
+    .hero {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 80px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(48px, 10vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      color: var(--text-primary);
+    }
+
+    .hero-name span {
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      font-weight: 300;
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
+      text-align: left;
+    }
+
+    /* ── divider ── */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 64px;
+    }
+
+    /* ── cards ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 720px;
+      margin-bottom: 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent-dim);
+    }
+
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .card-body {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .card-body strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ── goal banner ── */
+    .goal {
+      width: 100%;
+      max-width: 720px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 32px 36px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .goal-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .goal-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .goal-text {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    /* ── footer ── */
+    footer {
+      margin-top: 80px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero, .card, .goal {
+        animation: fadeUp 0.6s ease both;
+      }
+      .card:nth-child(2) { animation-delay: 0.1s; }
+      .card:nth-child(3) { animation-delay: 0.2s; }
+      .goal { animation-delay: 0.3s; }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <p class="hero-label">AI Agent Challenge 2026</p>
+    <h1 class="hero-name">경<span>하</span>영</h1>
+    <p class="hero-tagline">
+      AI 시대에 살아남고 싶은 개발자.<br />
+      도구를 쓰는 사람이 아니라,<br />
+      도구를 이해하는 사람이 되고 싶습니다.
+    </p>
+  </section>
+
+  <div class="divider"></div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🚶‍♀️</div>
+      <p class="card-title">좋아하는 것</p>
+      <p class="card-body">
+        <strong>산책</strong>과 <strong>여행</strong>.<br />
+        걷다 보면 생각이 정리되고,<br />
+        낯선 곳에서 새로운 시각이 생깁니다.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <p class="card-title">지금 하는 것</p>
+      <p class="card-body">
+        AI Agent를 직접 만들고 이해하는<br />
+        <strong>4주 집중 챌린지</strong> 중.<br />
+        매일 한 걸음씩 나아가는 중입니다.
+      </p>
+    </div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-icon">🎯</div>
+    <div>
+      <p class="goal-label">4주 목표</p>
+      <p class="goal-text">4주간의 모든 내용을 다 쫙쫙 흡수해서 내 것으로 만들기</p>
+    </div>
+  </div>
+
+  <footer>© 2026 경하영 · imHay0ung</footer>
+
+</body>
+</html>
