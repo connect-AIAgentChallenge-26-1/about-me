@@ -1,0 +1,159 @@
+/* 색상 */
+:root {
+  --bg: #ffffff;          /* 흰 배경 */
+  --accent: #2BFFD4;      /* 민트 포인트 */
+  --ink: #0a0a0a;         /* 검정 */
+  --ghost: #f0f0f0;       /* 연회색 */
+  --mute: #8a8a8a;        /* 회색 */
+}
+
+/* 기본 리셋 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Archivo", sans-serif;
+  height: 100vh;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 3.5vh, 44px) clamp(24px, 3vw, 52px);
+  gap: 0;
+}
+
+/* 배경 워터마크 "ABOUT ME" */
+.bg-title {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  color: var(--ghost);
+  line-height: 0.8;
+  pointer-events: none;
+  overflow: hidden;
+  filter: blur(4px);       /* 전체를 살짝 흐리게 */
+  /* 가장자리로 갈수록 서서히 사라지게 (가운데 진하고 끝은 투명) */
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 40%, transparent 85%);
+          mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 40%, transparent 85%);
+}
+.bg-about {
+  position: absolute;
+  top: -4vh; left: -2vw;
+  font-size: 58vh;              /* 확대 */
+  letter-spacing: -0.04em;
+  transform: scaleX(0.6);       /* 가로 압축 */
+  transform-origin: left center;
+}
+.bg-me {
+  position: absolute;
+  bottom: -6vh; right: 0vw;
+  font-size: 66vh;              /* 확대 */
+  letter-spacing: -0.04em;
+  transform: scaleX(0.6);       /* 가로 압축 */
+  transform-origin: right center;
+}
+
+/* 앞쪽 내용은 배경보다 위 레이어에 오도록 */
+.topbar, .specs, .mark, .hero, .side-label { position: relative; z-index: 2; }
+
+/* 맨 위 라벨 줄 */
+.topbar {
+  grid-column: 1 / -1;        /* 첫 칸부터 마지막 칸까지 (가로 전체) */
+  grid-row: 1;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(11px, 1.4vh, 15px);
+  font-weight: 700;
+  letter-spacing: 0.22em;      /* 자간 넓게 → 라벨 느낌 */
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* 왼쪽 위 스펙 블록 */
+.specs {
+  grid-column: 1 / 6;         /* 1~5번째 칸 */
+  grid-row: 2;
+  align-self: start;
+  margin-top: 4vh;
+  font-size: clamp(13px, 1.9vh, 19px);
+  line-height: 1.9;
+}
+.specs .key {
+  display: inline-block;
+  width: 6.5em;
+  color: var(--mute);
+  font-weight: 500;
+}
+.specs .val { font-weight: 700; }
+
+/* 가운데: 눕힌 느낌표 그래픽 */
+.mark {
+  position: absolute;                /* 격자 대신 좌표 배치 */
+  top: 50%;                          /* 화면 세로 중앙 */
+  left: 50%;                         /* 화면 가로 중앙 */
+  transform: translate(-50%, -50%);  /* 자기 크기 절반만큼 되돌려 정중앙 */
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 30px);
+  filter: blur(6px);                 /* 가장자리 뿌옇게 */
+}
+.mark-bar {
+  height: clamp(22px, 3.6vh, 42px);   /* 막대 두께 */
+  width: clamp(300px, 42vw, 620px);   /* 막대 길이 */
+  background: var(--accent);          /* 민트색 */
+  border-radius: 0px;               /* 양끝 각지게 */
+}
+.mark-dot {
+  height: clamp(26px, 4.4vh, 52px);   /* 점 크기(세로) */
+  width: clamp(40px, 5.5vw, 78px);    /* 점 크기(가로) */
+  background: var(--accent);          /* 민트색 */
+  border-radius: 50%;                 /* 완전한 타원 */
+}
+
+/* 왼쪽 아래 자기소개 */
+.hero {
+  grid-column: 1 / 11;
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 2.5vw, 40px);
+  flex-wrap: wrap;
+}
+.name {
+  font-family: "Archivo", "Pretendard", sans-serif;
+  font-weight: 900;
+  font-size: clamp(64px, 26vh, 300px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  transform: scaleX(0.8);        /* 가로 80%로 압축 */
+  transform-origin: left center;
+}
+.affil {
+  font-weight: 800;
+  font-size: clamp(18px, 4vh, 42px);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--accent);       /* 민트 */
+}
+
+/* 오른쪽 세로 라벨 */
+.side-label {
+  position: absolute;
+  top: 50%; right: clamp(10px, 1.6vw, 24px);
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(11px, 1.4vh, 15px);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
