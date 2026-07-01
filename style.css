@@ -1,0 +1,109 @@
+body{
+
+    margin:0;
+
+    background:#eef2f7;
+
+    font-family:Arial, sans-serif;
+
+}
+
+.card{
+
+    width:650px;
+
+    margin:50px auto;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+}
+
+.profile{
+
+    width:130px;
+
+    display:block;
+
+    margin:auto;
+
+}
+
+h1{
+
+    text-align:center;
+
+    color:#2c3e50;
+
+    margin-top:15px;
+
+}
+
+h2{
+
+    text-align:center;
+
+    color:gray;
+
+    font-weight:normal;
+
+}
+
+h3{
+
+    color:#4CAF50;
+
+}
+
+p{
+
+    line-height:1.8;
+
+}
+
+.skills{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+.skills span{
+
+    background:#4CAF50;
+
+    color:white;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+}
+
+ul{
+
+    padding-left:20px;
+
+    line-height:2;
+
+}
+
+hr{
+
+    margin:35px 0;
+
+    border:none;
+
+    border-top:1px solid #ddd;
+
+}
