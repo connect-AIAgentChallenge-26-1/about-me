@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+  color: #20242a;
+  background:
+    linear-gradient(135deg, rgba(50, 92, 120, 0.16), transparent 34%),
+    linear-gradient(315deg, rgba(197, 147, 80, 0.18), transparent 38%),
+    #f6f4ef;
+}
+
+.profile {
+  width: min(100%, 760px);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  overflow: hidden;
+  border: 1px solid rgba(32, 36, 42, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 24px 70px rgba(35, 42, 50, 0.16);
+  backdrop-filter: blur(16px);
+}
+
+.intro {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 42px;
+  color: #f8f6ef;
+  background:
+    linear-gradient(rgba(24, 35, 43, 0.18), rgba(24, 35, 43, 0.62)),
+    linear-gradient(145deg, #214657, #2e645f 58%, #b88749);
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: rgba(248, 246, 239, 0.74);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.25rem, 9vw, 5.6rem);
+  line-height: 0.96;
+  font-weight: 800;
+}
+
+.tagline {
+  width: fit-content;
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 2px solid rgba(248, 246, 239, 0.58);
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+
+.details {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 44px;
+}
+
+.detail-item {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(32, 36, 42, 0.1);
+}
+
+.detail-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #6f756f;
+}
+
+strong,
+a {
+  min-width: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #20242a;
+  overflow-wrap: anywhere;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: #2e645f;
+}
+
+@media (max-width: 680px) {
+  .profile {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    min-height: 290px;
+    padding: 32px 28px;
+  }
+
+  .details {
+    padding: 30px 28px;
+  }
+
+  .detail-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
