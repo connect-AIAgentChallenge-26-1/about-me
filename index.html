@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>천체 관측 일지 — NOVABYTES</title>
+  <meta name="description" content="물리·천문을 전공하고 창업을 거쳐 AI 에이전트를 탐사 중인 NOVABYTES의 자기소개 페이지" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="bg-star s1"></span>
+    <span class="bg-star s2"></span>
+    <span class="bg-star s3"></span>
+    <span class="bg-star s4"></span>
+    <span class="bg-star s5"></span>
+    <span class="bg-star s6"></span>
+    <span class="bg-star s7"></span>
+    <span class="bg-star s8"></span>
+    <span class="bg-star s9"></span>
+    <span class="bg-star s10"></span>
+    <span class="bg-star s11"></span>
+    <span class="bg-star s12"></span>
+  </div>
+
+  <main class="journal">
+    <!-- 관측 일지 표지 -->
+    <header class="cover">
+      <p class="log-no">OBSERVATION LOG · No. 001</p>
+      <h1>천체 관측 일지</h1>
+      <p class="subtitle">오늘 밤 망원경이 향한 곳은, 나 자신입니다.</p>
+    </header>
+
+    <!-- 관측 데이터 -->
+    <section class="obs-data" aria-label="관측 데이터">
+      <h2 class="section-title">— 관측 데이터 —</h2>
+      <dl class="data-grid">
+        <div class="data-cell">
+          <dt>TARGET</dt>
+          <dd>NOVABYTES</dd>
+        </div>
+        <div class="data-cell">
+          <dt>TYPE</dt>
+          <dd>물리·천문학도 출신 빌더</dd>
+        </div>
+        <div class="data-cell">
+          <dt>FIELD</dt>
+          <dd>창업 → AI 에이전트</dd>
+        </div>
+        <div class="data-cell">
+          <dt>STATUS</dt>
+          <dd><span class="blink-dot" aria-hidden="true"></span>탐사 진행 중</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 별자리: 나를 이루는 다섯 별 -->
+    <section class="constellation" aria-label="나를 이루는 다섯 별">
+      <h2 class="section-title">— 나를 이루는 다섯 별 —</h2>
+      <figure>
+        <svg
+          viewBox="0 0 640 400"
+          role="img"
+          aria-labelledby="const-title const-desc"
+        >
+          <title id="const-title">나를 이루는 다섯 별을 이은 별자리</title>
+          <desc id="const-desc">
+            물리, 천문, 창업, AI, 기록 다섯 개의 별이 하나의 별자리로 이어져 있다.
+          </desc>
+
+          <!-- 별을 잇는 선 -->
+          <g class="lines">
+            <line x1="110" y1="290" x2="230" y2="120" />
+            <line x1="230" y1="120" x2="360" y2="210" />
+            <line x1="360" y1="210" x2="480" y2="90" />
+            <line x1="360" y1="210" x2="540" y2="300" />
+          </g>
+
+          <!-- 다섯 별 -->
+          <g class="stars">
+            <g class="star-node">
+              <circle class="halo" cx="110" cy="290" r="14" />
+              <circle class="core star-a" cx="110" cy="290" r="5" />
+              <text x="110" y="330">물리</text>
+              <text class="en" x="110" y="348">PHYSICS</text>
+            </g>
+            <g class="star-node">
+              <circle class="halo" cx="230" cy="120" r="14" />
+              <circle class="core star-b" cx="230" cy="120" r="6" />
+              <text x="230" y="88">천문</text>
+              <text class="en" x="230" y="70">ASTRONOMY</text>
+            </g>
+            <g class="star-node">
+              <circle class="halo" cx="360" cy="210" r="16" />
+              <circle class="core star-c" cx="360" cy="210" r="7" />
+              <text x="360" y="252">창업</text>
+              <text class="en" x="360" y="270">VENTURE</text>
+            </g>
+            <g class="star-node">
+              <circle class="halo" cx="480" cy="90" r="14" />
+              <circle class="core star-d" cx="480" cy="90" r="6" />
+              <text x="480" y="58">AI</text>
+              <text class="en" x="480" y="40">AGENT</text>
+            </g>
+            <g class="star-node">
+              <circle class="halo" cx="540" cy="300" r="14" />
+              <circle class="core star-e" cx="540" cy="300" r="5" />
+              <text x="540" y="340">기록</text>
+              <text class="en" x="540" y="358">JOURNAL</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption>
+          다섯 별은 서로 멀리 떨어져 있지만, 이어 보면 하나의 궤적이 됩니다.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 관측 기록 -->
+    <section class="entries" aria-label="관측 기록">
+      <h2 class="section-title">— 관측 기록 —</h2>
+
+      <article class="entry">
+        <h3><span class="entry-no">기록 01</span>우주를 배우다</h3>
+        <p>
+          물리학과 천문학을 공부하며 세상을 이해하는 법을 배웠습니다.
+          거대한 우주도 결국 관측 가능한 데이터와 그것을 설명하는 모델로
+          이루어져 있다는 것 — 이 감각이 지금도 제 사고의 기본기입니다.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3><span class="entry-no">기록 02</span>궤도를 바꾸다</h3>
+        <p>
+          연구실 밖의 문제를 풀고 싶어 창업에 뛰어들었습니다.
+          가설을 세우고, 만들어 보고, 시장의 반응을 관측하고, 다시 수정하는 일.
+          알고 보니 창업도 하나의 긴 관측 실험이었습니다.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3><span class="entry-no">기록 03</span>새로운 신호를 포착하다</h3>
+        <p>
+          지금은 AI 에이전트라는 가장 밝은 신호를 추적하고 있습니다.
+          사람의 의도를 이해하고 스스로 일하는 도구가 만들 변화를,
+          가장 가까운 거리에서 관측하고 직접 만들어 보려 합니다.
+          이 페이지도 그 첫 번째 관측 기록입니다.
+        </p>
+      </article>
+    </section>
+
+    <!-- 교신 채널 -->
+    <footer class="contact">
+      <h2 class="section-title">— 교신 채널 —</h2>
+      <p>
+        <a href="https://github.com/licNOVABYTES">github.com/licNOVABYTES</a>
+        <span class="divider" aria-hidden="true">·</span>
+        <a href="mailto:leeyeanbin@gmail.com">leeyeanbin@gmail.com</a>
+      </p>
+      <p class="colophon">이 일지는 바닐라 HTML과 CSS만으로 기록되었습니다.</p>
+    </footer>
+  </main>
+</body>
+</html>
