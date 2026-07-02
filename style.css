@@ -1,0 +1,404 @@
+:root {
+  --bg: #FFF3F5;
+  --surface: #FFFFFF;
+  --ink: #3A2535;
+  --muted: #A07888;
+  --accent: #E07898;
+  --border: #F0D5DE;
+  --dot: rgba(224, 120, 152, 0.07);
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  height: 100vh;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr);
+  grid-template-rows: auto 1fr 1fr auto;
+  grid-template-areas:
+    "hero  hero"
+    "stack learn"
+    "hobby trait"
+    "foot  foot";
+  gap: 10px;
+}
+
+/* Hero */
+
+.hero {
+  grid-area: hero;
+  position: relative;
+  overflow: hidden;
+  padding: 20px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(224, 120, 152, 0.10), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-left {
+  flex-shrink: 0;
+  padding-right: 36px;
+}
+
+.hero-right {
+  flex: 1;
+  padding-left: 36px;
+  border-left: 1px solid var(--border);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  margin-left: 4px;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.name-sub {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 12px;
+  vertical-align: middle;
+}
+
+/* Sections */
+
+.section {
+  position: relative;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(224, 120, 152, 0.10), transparent 70%);
+  pointer-events: none;
+}
+
+[aria-labelledby="stack-heading"]    { grid-area: stack; }
+[aria-labelledby="learning-heading"] { grid-area: learn; }
+[aria-labelledby="hobby-heading"]    { grid-area: hobby; }
+[aria-labelledby="strength-heading"] { grid-area: trait; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  opacity: 0.3;
+}
+
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* Info list */
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.info-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.info-row dd {
+  font-size: 0.92rem;
+}
+
+/* Tech stack */
+
+.stack-group {
+  margin-bottom: 16px;
+}
+
+.stack-group:last-child {
+  margin-bottom: 0;
+}
+
+.stack-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+/* Plain list */
+
+.plain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.plain-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.84rem;
+}
+
+.plain-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Hobbies */
+
+.hobby-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hobby-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  width: 30%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.hobby-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.hobby-icon {
+  font-size: 1rem;
+}
+
+.hobby-text {
+  font-size: 0.82rem;
+}
+
+/* Footer */
+
+.footer {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+}
+
+.footer-link {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Accessibility */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow::after { animation: none; }
+  .hobby-card { transition: none; }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  html, body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .page {
+    height: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "hero"
+      "stack"
+      "learn"
+      "hobby"
+      "trait"
+      "foot";
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .hero-left {
+    padding-right: 0;
+  }
+
+  .hero-right {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    width: 100%;
+  }
+
+  .info-row {
+    grid-template-columns: 76px 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 16px 18px;
+  }
+
+  .page {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .name {
+    font-size: clamp(1.6rem, 9vw, 2rem);
+  }
+
+  .section-title {
+    font-size: 0.92rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    padding: 3px 7px;
+  }
+}
