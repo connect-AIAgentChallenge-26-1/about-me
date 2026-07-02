@@ -240,6 +240,149 @@ body {
   color: var(--ink-dim);
   text-align: center;
   margin-top: 1rem;
+  line-height: 1.9;
+}
+
+.constellation .hint {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+}
+
+/* ---------- 별 클릭 ---------- */
+
+.star-link {
+  cursor: pointer;
+  outline: none;
+}
+
+/* 별과 라벨 사이 빈 공간까지 클릭되도록 하는 투명 히트 영역 */
+.star-link .hit {
+  fill: transparent;
+}
+
+.star-link:hover .halo,
+.star-link:focus-visible .halo {
+  fill: rgba(232, 200, 119, 0.32);
+}
+
+.star-link:hover text,
+.star-link:focus-visible text {
+  fill: var(--gold);
+}
+
+/* ---------- 별의 기록 패널 (CSS :target으로 열고 닫음) ---------- */
+
+.star-log {
+  display: none;
+  margin-top: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.star-log:target {
+  display: block;
+  animation: log-open 0.45s ease;
+}
+
+@keyframes log-open {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.star-log header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.star-log h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--gold);
+}
+
+.star-log .en-label {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-dim);
+  margin-left: 0.5rem;
+}
+
+.star-log .close {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 0.15rem 0.6rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.star-log .close:hover,
+.star-log .close:focus-visible {
+  color: var(--gold);
+  border-color: var(--gold-soft);
+}
+
+/* ---------- 시간순 타임라인 ---------- */
+
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline li {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.timeline li:last-child {
+  margin-bottom: 0;
+}
+
+/* 타임라인 위의 별(점) */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(232, 200, 119, 0.5);
+}
+
+.timeline .when {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-soft);
+}
+
+.timeline p {
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
 }
 
 /* ---------- 관측 기록 ---------- */
@@ -344,7 +487,8 @@ body {
 
   .bg-star,
   .blink-dot,
-  .constellation .core {
+  .constellation .core,
+  .star-log:target {
     animation: none;
   }
 }

@@ -61,7 +61,7 @@
     </section>
 
     <!-- 별자리: 나를 이루는 다섯 별 -->
-    <section class="constellation" aria-label="나를 이루는 다섯 별">
+    <section id="five-stars" class="constellation" aria-label="나를 이루는 다섯 별">
       <h2 class="section-title">— 나를 이루는 다섯 별 —</h2>
       <figure>
         <svg
@@ -82,44 +82,158 @@
             <line x1="360" y1="210" x2="540" y2="300" />
           </g>
 
-          <!-- 다섯 별 -->
+          <!-- 다섯 별 (클릭하면 아래에 해당 별의 기록이 열림) -->
           <g class="stars">
-            <g class="star-node">
+            <a class="star-link" href="#log-physics" aria-label="물리 별의 기록 열기">
+              <rect class="hit" x="55" y="268" width="110" height="88" />
               <circle class="halo" cx="110" cy="290" r="14" />
               <circle class="core star-a" cx="110" cy="290" r="5" />
               <text x="110" y="330">물리</text>
               <text class="en" x="110" y="348">PHYSICS</text>
-            </g>
-            <g class="star-node">
+            </a>
+            <a class="star-link" href="#log-astronomy" aria-label="천문 별의 기록 열기">
+              <rect class="hit" x="175" y="54" width="110" height="86" />
               <circle class="halo" cx="230" cy="120" r="14" />
               <circle class="core star-b" cx="230" cy="120" r="6" />
               <text x="230" y="88">천문</text>
               <text class="en" x="230" y="70">ASTRONOMY</text>
-            </g>
-            <g class="star-node">
+            </a>
+            <a class="star-link" href="#log-venture" aria-label="창업 별의 기록 열기">
+              <rect class="hit" x="305" y="188" width="110" height="90" />
               <circle class="halo" cx="360" cy="210" r="16" />
               <circle class="core star-c" cx="360" cy="210" r="7" />
               <text x="360" y="252">창업</text>
               <text class="en" x="360" y="270">VENTURE</text>
-            </g>
-            <g class="star-node">
+            </a>
+            <a class="star-link" href="#log-agent" aria-label="AI 별의 기록 열기">
+              <rect class="hit" x="425" y="24" width="110" height="86" />
               <circle class="halo" cx="480" cy="90" r="14" />
               <circle class="core star-d" cx="480" cy="90" r="6" />
               <text x="480" y="58">AI</text>
               <text class="en" x="480" y="40">AGENT</text>
-            </g>
-            <g class="star-node">
+            </a>
+            <a class="star-link" href="#log-journal" aria-label="기록 별의 기록 열기">
+              <rect class="hit" x="485" y="278" width="110" height="88" />
               <circle class="halo" cx="540" cy="300" r="14" />
               <circle class="core star-e" cx="540" cy="300" r="5" />
               <text x="540" y="340">기록</text>
               <text class="en" x="540" y="358">JOURNAL</text>
-            </g>
+            </a>
           </g>
         </svg>
         <figcaption>
-          다섯 별은 서로 멀리 떨어져 있지만, 이어 보면 하나의 궤적이 됩니다.
+          다섯 별은 서로 멀리 떨어져 있지만, 이어 보면 하나의 궤적이 됩니다.<br />
+          <span class="hint">별을 클릭하면 그 별의 관측 기록이 열립니다.</span>
         </figcaption>
       </figure>
+
+      <!-- 별의 기록: CSS :target으로 클릭한 별의 패널만 표시 -->
+      <div class="star-logs">
+        <article id="log-physics" class="star-log" aria-label="물리 별의 기록">
+          <header>
+            <h3>물리 <span class="en-label">PHYSICS</span></h3>
+            <a class="close" href="#five-stars" aria-label="기록 닫고 별자리로 돌아가기">닫기 ✕</a>
+          </header>
+          <ol class="timeline">
+            <li>
+              <span class="when">시작</span>
+              <p>역학과 전자기학으로 세상을 수식으로 옮기는 법을 처음 배움. 복잡해 보이는 현상도 몇 개의 원리로 환원된다는 감각을 얻음.</p>
+            </li>
+            <li>
+              <span class="when">몰입</span>
+              <p>통계역학과 전산물리를 거치며 수치해석·시뮬레이션으로 모델을 직접 굴려봄. 손으로 못 푸는 문제는 코드로 푼다는 것을 체득.</p>
+            </li>
+            <li>
+              <span class="when">지금</span>
+              <p>"관측 가능한 데이터 + 설명하는 모델"이라는 물리의 사고방식이 모든 문제를 대하는 기본기가 됨.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article id="log-astronomy" class="star-log" aria-label="천문 별의 기록">
+          <header>
+            <h3>천문 <span class="en-label">ASTRONOMY</span></h3>
+            <a class="close" href="#five-stars" aria-label="기록 닫고 별자리로 돌아가기">닫기 ✕</a>
+          </header>
+          <ol class="timeline">
+            <li>
+              <span class="when">시작</span>
+              <p>망원경으로 하는 관측 실습에서 '기다리고, 기록하고, 비교하는' 관측자의 태도를 배움.</p>
+            </li>
+            <li>
+              <span class="when">몰입</span>
+              <p>천체 데이터 분석 — 스펙트럼과 광도곡선을 다루며, 빛 한 줄기에서 온도·거리·조성을 읽어내는 과정에 빠져듦.</p>
+            </li>
+            <li>
+              <span class="when">지금</span>
+              <p>직접 만질 수 없는 대상도 데이터만으로 이해할 수 있다는 확신. 이 페이지의 '관측 일지' 컨셉도 여기서 나옴.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article id="log-venture" class="star-log" aria-label="창업 별의 기록">
+          <header>
+            <h3>창업 <span class="en-label">VENTURE</span></h3>
+            <a class="close" href="#five-stars" aria-label="기록 닫고 별자리로 돌아가기">닫기 ✕</a>
+          </header>
+          <ol class="timeline">
+            <li>
+              <span class="when">시작</span>
+              <p>연구실 밖의 문제를 풀고 싶어 창업에 뛰어듦. 아이템을 찾고 가설을 세우는 것부터 시작.</p>
+            </li>
+            <li>
+              <span class="when">몰입</span>
+              <p>MVP를 만들어 시장에 내놓고 반응을 관측. 가설 → 실험 → 관측 → 수정의 루프를 몸으로 돌림.</p>
+            </li>
+            <li>
+              <span class="when">지금</span>
+              <p>창업도 하나의 긴 관측 실험이었다는 회고. 실패한 가설조차 데이터가 된다는 것을 배움.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article id="log-agent" class="star-log" aria-label="AI 별의 기록">
+          <header>
+            <h3>AI <span class="en-label">AGENT</span></h3>
+            <a class="close" href="#five-stars" aria-label="기록 닫고 별자리로 돌아가기">닫기 ✕</a>
+          </header>
+          <ol class="timeline">
+            <li>
+              <span class="when">시작</span>
+              <p>LLM과 프롬프트를 실험하며 '지시하는 도구'에서 '위임하는 동료'로 가능성이 바뀌는 순간을 목격.</p>
+            </li>
+            <li>
+              <span class="when">몰입</span>
+              <p>Claude와 함께 일하는 워크플로를 구축 — 기획을 자연어로 전달하고, 결과를 검토하고, 대화로 수정하는 협업 방식을 연습.</p>
+            </li>
+            <li>
+              <span class="when">지금</span>
+              <p>AI Agent Challenge에 참여 중. 가장 밝은 신호를 가장 가까운 거리에서 관측하며 직접 만들어 보는 단계.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article id="log-journal" class="star-log" aria-label="기록 별의 기록">
+          <header>
+            <h3>기록 <span class="en-label">JOURNAL</span></h3>
+            <a class="close" href="#five-stars" aria-label="기록 닫고 별자리로 돌아가기">닫기 ✕</a>
+          </header>
+          <ol class="timeline">
+            <li>
+              <span class="when">시작</span>
+              <p>실험 노트와 관측 일지를 쓰는 습관 — 기록하지 않은 관측은 없었던 일이 된다는 것을 배움.</p>
+            </li>
+            <li>
+              <span class="when">몰입</span>
+              <p>창업 과정의 결정과 실패를 회고로 남김. 기록이 쌓이자 같은 실수를 반복하지 않게 됨.</p>
+            </li>
+            <li>
+              <span class="when">지금</span>
+              <p>이 페이지가 관측 일지 No. 001. AI와 함께 만드는 과정 자체를 다음 기록으로 남기는 중.</p>
+            </li>
+          </ol>
+        </article>
+      </div>
     </section>
 
     <!-- 관측 기록 -->
