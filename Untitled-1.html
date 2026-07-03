@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개발자 프로필</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-secondary: #495057;
+            --accent-color: #0b7285;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .section-block {
+            margin-bottom: 24px;
+        }
+
+        .section-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .skill-list li {
+            background-color: #e3fafc;
+            color: #0b7285;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-item {
+            margin-bottom: 12px;
+        }
+
+        .project-item h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #f1f3f5;
+            color: #495057;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <header class="card-header">
+            <h1>[정지웅]</h1>
+            <p>임베디드 시스템을 향해 나아가는 학생 개발자</p>
+        </header>
+        
+        <main class="card-body">
+            <section class="section-block">
+                <h2 class="section-title">관심 분야 및 학습</h2>
+                <ul class="skill-list">
+                    <li>C / C++</li>
+                    <li>임베디드 시스템</li>
+                    <li>자료구조 및 알고리즘</li>
+                    <li>선형대수학</li>
+                </ul>
+            </section>
+            
+            <section class="section-block">
+                <h2 class="section-title">진행 중인 프로젝트</h2>
+                <div class="project-item">
+                    <h3>KONNECT <span class="badge">백엔드 개발</span></h3>
+                    <p class="project-desc">동아리 활동 소셜 매칭 앱 개발 중..</p>
+                </div>
+            </section>
+            
+            <section class="section-block">
+                <h2 class="section-title">목표</h2>
+                <p class="project-desc">
+                    컴퓨터 공학 기초를 탄탄히 다지며, 하드웨어와 소프트웨어를 연결하는 임베디드 시스템 분야의 전문가로 성장하는 것을 목표로 합니다.
+                </p>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
