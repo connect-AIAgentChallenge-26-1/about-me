@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Hyeyoung 소개</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: #f5f5f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .card {
+      background: white;
+      padding: 56px 48px;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      text-align: left;
+      max-width: 480px;
+      width: 100%;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: #6b6b6b;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 26px; margin: 0 0 8px; color: #1a1a1a; }
+    .role { font-size: 15px; color: #8a8a8a; margin: 0 0 28px; }
+    p { font-size: 15px; line-height: 1.75; color: #444; margin: 0 0 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .tag {
+      font-size: 13px;
+      color: #555;
+      background: #f0efe9;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .signature { margin-top: 32px; font-size: 14px; color: #a0a0a0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Hello, I'm</span>
+    <h1>Hyeyoung 👋</h1>
+    <p class="role">서울대학교 박사과정 · 디자인 전공</p>
+    <p>저는 서울대학교에서 박사과정을 밟고 있는 디자이너입니다. 그동안 디자인의 언어로 문제를 풀어왔지만, 개발은 이번이 처음이에요.</p>
+    <p>낯선 영역이라 설레기도 하고 긴장되기도 하지만, AI Agent Challenge를 통해 새로운 도구로 생각을 구현하는 법을 배워보고 싶습니다. 디자이너의 시선과 개발자의 도구가 만나면 어떤 걸 만들 수 있을지 기대돼요.</p>
+    <p>아직 서툴지만 하나씩 배워가며 꾸준히, 열심히 해보겠습니다. 잘 부탁드려요!</p>
+    <div class="tags">
+      <span class="tag">Design</span>
+      <span class="tag">PhD Candidate</span>
+      <span class="tag">First-time Coder</span>
+      <span class="tag">AI Agent Challenge</span>
+    </div>
+    <p class="signature">— Hyeyoung Kim</p>
+  </div>
+</body>
+</html>
+EOFopen index.html
+git add .
+git commit -m "내 소개 페이지 추가"
+git push origin work
+
