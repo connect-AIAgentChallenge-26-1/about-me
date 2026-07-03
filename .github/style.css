@@ -1,0 +1,126 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#eef5ff;
+
+    color:#222;
+
+    display:flex;
+
+    justify-content:center;
+
+    padding:60px;
+}
+
+.container{
+
+    width:900px;
+
+    background:white;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+/* Header */
+
+.header{
+
+    background:linear-gradient(135deg,#1565C0,#42A5F5);
+
+    color:white;
+
+    text-align:center;
+
+    padding:80px 40px;
+}
+
+.header h1{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+}
+
+.header p{
+
+    display:inline-block;
+
+    background:rgba(255,255,255,.2);
+
+    padding:10px 25px;
+
+    border-radius:30px;
+
+    font-size:20px;
+}
+
+/* Section */
+
+.section{
+
+    padding:50px;
+
+    border-bottom:1px solid #e6e6e6;
+}
+
+.section h2{
+
+    color:#1976D2;
+
+    margin-bottom:25px;
+
+    font-size:34px;
+}
+
+.section p{
+
+    line-height:1.9;
+
+    font-size:19px;
+}
+
+/* Tags */
+
+.tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+}
+
+.tags span{
+
+    background:#E3F2FD;
+
+    color:#1565C0;
+
+    padding:12px 22px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+}
+
+/* Hover 효과 */
+
+.tags span:hover{
+
+    background:#1976D2;
+
+    color:white;
+
+    transition:.3s;
+}
