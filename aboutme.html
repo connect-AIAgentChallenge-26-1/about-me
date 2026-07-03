@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ji-uk Kim - Curriculum Vitae</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        header .subtitle {
+            margin: 5px 0 0;
+            font-size: 1.2em;
+            color: #7f8c8d;
+            font-weight: 300;
+        }
+
+        /* Main Content Layout */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .left-column {
+            flex: 2; /* Takes up 2/3 of the space */
+            min-width: 300px;
+        }
+
+        .right-column {
+            flex: 1; /* Takes up 1/3 of the space */
+            min-width: 300px;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 500;
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Item styles for Education, Experience */
+        .item {
+            margin-bottom: 15px;
+        }
+
+        .item h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .item p {
+            margin: 0;
+            color: #555;
+        }
+
+        /* List styles for Awards, Contact */
+        section ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        section ul li {
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #3498db;
+        }
+
+        #contact ul li {
+            background: none;
+            padding: 5px 0;
+            border: none;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Skills Section */
+        #skills h3 {
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tags span {
+            background-color: #ecf0f1;
+            color: #34495e;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.9em;
+            color: #95a5a6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            .container {
+                padding: 20px;
+            }
+            header h1 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ji-uk Kim</h1>
+            <p class="subtitle">Deep Learning & Edge AI Enthusiast</p>
+        </header>
+
+        <main>
+            <div class="left-column">
+                <section id="contact">
+                    <h2>CONTACT</h2>
+                    <ul>
+                        <li><strong>Email:</strong> <a href="mailto:jukkim046@knu.ac.kr">jukkim046@knu.ac.kr</a></li>
+                        <li><strong>Location:</strong> Daegu, South Korea / Dublin, Ireland</li>
+                        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/rktmanindahouse" target="_blank">@rktmanindahouse</a></li>
+                    </ul>
+                </section>
+
+                <section id="education">
+                    <h2>EDUCATION</h2>
+                    <div class="item">
+                        <h3>Technological University Dublin</h3>
+                        <p>B.S. in Computer Science & Engineering (Class of 2027)</p>
+                    </div>
+                    <div class="item">
+                        <h3>Kyungpook National University</h3>
+                        <p>B.S. in Computer Science & Engineering (Class of 2027)</p>
+                    </div>
+                </section>
+
+                <section id="experience">
+                    <h2>MORE BACKGROUND</h2>
+                     <div class="item">
+                        <h3>CoSAIL, Kyungpook National University</h3>
+                        <p>Former Undergraduate Research Assistant</p>
+                    </div>
+                    <div class="item">
+                        <h3>ROKAF & USAF</h3>
+                        <p>Former Interpreter Airman @ AFOC AMD & 607 AOC AMD</p>
+                    </div>
+                </section>
+
+                 <section id="awards">
+                    <h2>AWARDS & ACHIEVEMENTS</h2>
+                    <ul>
+                        <li>🥈 2nd Place, CS++ X Enactus X Innovate4Sustainability Hackathon, TU Dublin <i>(Dec 2025)</i></li>
+                        <li>🥇 1st Position, Hackathon of Machine Learning with Audio Analysis, University of Tasmania <i>(Jul 2025)</i></li>
+                        <li>🏆 Grand Prize, 2024 Entrepreneurship Hackathon Competition, KNU <i>(Dec 2024)</i></li>
+                        <li>🌟 Outstanding Program Performance, Silicon Valley Innovation & Startup Program, SJSU <i>(Aug 2024)</i></li>
+                        <li>🥇 Entrepreneurship Award Grand Prize, Silicon Valley Software & AI Program, SJSU <i>(Aug 2024)</i></li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section id="about">
+                    <h2>ABOUT ME</h2>
+                    <p>
+                        Deep Learning, Edge AI, IoT, and System Programming에 깊은 관심을 가지고 있는 학생 개발자입니다. 새로운 기술을 배우고 적용하는 것을 즐기며, 실제 문제를 해결하는 과정에서 성장하는 것을 목표로 합니다.
+                    </p>
+                </section>
+
+                <section id="skills">
+                    <h2>SKILLS</h2>
+                    <h3>Experienced</h3>
+                    <div class="tags">
+                        <span>C</span><span>Java</span><span>Kotlin</span><span>Python</span><span>PowerShell</span><span>HTML5</span><span>CSS</span><span>JavaScript</span><span>Postgres</span><span>MongoDB</span><span>Docker</span><span>Kubernetes</span><span>Git</span>
+                    </div>
+                    <h3>Learning</h3>
+                    <div class="tags">
+                        <span>PyTorch</span><span>NumPy</span><span>Matplotlib</span><span>Keras</span><span>Pandas</span><span>HuggingFace</span>
+                    </div>
+                     <h3>Interested in</h3>
+                    <div class="tags">
+                        <span>LangChain</span><span>n8n</span><span>YOLO</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
