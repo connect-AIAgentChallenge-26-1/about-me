@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intro</title>
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --ink: #21262B;
+    --sub: #5B6470;
+    --line: #DCD9D1;
+    --accent: #2E7D5B;
+    --accent-bg: #E7EFE9;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+
+  .tag {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  h1 {
+    font-family: "Courier New", monospace;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    margin: 8px 0 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    color: var(--sub);
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+
+  .intro {
+    font-size: 15.5px;
+    color: var(--ink);
+    margin-bottom: 40px;
+    max-width: 60ch;
+  }
+
+  section {
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+
+  h2 {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sub);
+    margin-bottom: 16px;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    font-size: 13px;
+    font-family: "Courier New", monospace;
+    background: var(--accent-bg);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .project {
+    margin-bottom: 22px;
+  }
+
+  .project-title {
+    font-weight: 600;
+    font-size: 15.5px;
+  }
+
+  .project-desc {
+    color: var(--sub);
+    font-size: 14.5px;
+    margin-top: 3px;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  a:hover, a:focus-visible {
+    border-bottom-color: var(--accent);
+  }
+
+  .contact {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+  }
+
+  footer {
+    margin-top: 56px;
+    font-size: 12px;
+    color: var(--sub);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>조민훈</h1>
+  <div class="role">전남대학교 소프트웨어공학과</div>
+
+  <p class="intro">
+    백엔드를 주로 개발합니다. AI와 함께 학교 식단 정보와 지도를 제공하는
+    웹사이트를 제작하고 docker를 이용했습니다. 아직 많이 배우는 단계임.
+  </p>
+
+  <section>
+    <h2>Stack</h2>
+    <div class="stack">
+      <span class="chip">Java / Spring Boot</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">Arduino</span>
+      <span class="chip">Docker</span>
+      <span class="chip">C++</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="project">
+      <div class="project-title">JNU Hub</div>
+      <div class="project-desc">
+        Spring Boot + PostgreSQL 기반 캠퍼스 플랫폼.
+        자체 지도 svg 캠퍼스 지도와 학식 크롤링, RAG 기반 Q&A를 통합. 홈서버에서
+        Docker + Cloudflare Tunnel로 운영 중.
+      </div>
+    </div>
+
+
+    <div class="project">
+      <div class="project-title">rag-pipeline</div>
+      <div class="project-desc">
+        Spring Boot + Qdrant 기반 RAG 파이프라인. 외부 API 비용 문제로
+        로컬 호스팅 LLM(Nemotron, Ollama) 구조로 전환 중.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="contact">
+      <a href="https://github.com/punchman340" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    조민훈 · Chonnam National University · Software Engineering
+  </footer>
+
+</div>
+</body>
+</html>
