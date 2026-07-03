@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent · 재현</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #14110d;
+      --surface: #1d1915;
+      --line: #322c24;
+      --fg: #f0eadf;
+      --muted: #8f857a;
+      --gold: #e6b84b;
+      --gold-dim: #8a6e2e;
+      --online: #7fd48b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, #221c15 0%, transparent 60%),
+        var(--bg);
+      color: var(--fg);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 40px 40px 32px;
+      overflow: hidden;
+    }
+
+    /* signature: a slow gold scan line across the top edge */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -30%;
+      width: 30%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: scan 5s linear infinite;
+    }
+
+    @keyframes scan {
+      0%   { left: -30%; }
+      100% { left: 100%; }
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* boot log */
+    .boot {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin: 20px 0 28px;
+      border-left: 2px solid var(--line);
+      padding-left: 14px;
+    }
+    .boot span { display: block; opacity: 0; transform: translateY(4px); }
+    .boot .ok { color: var(--gold); }
+    .boot .online { color: var(--online); }
+
+    .b1 { animation: line 0.4s ease forwards 0.2s; }
+    .b2 { animation: line 0.4s ease forwards 0.9s; }
+    .b3 { animation: line 0.4s ease forwards 1.6s; }
+
+    @keyframes line { to { opacity: 1; transform: translateY(0); } }
+
+    .reveal { opacity: 0; animation: rise 0.6s cubic-bezier(.2,.7,.2,1) forwards 2.1s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .name {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .name .handle {
+      display: inline-block;
+      margin-left: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0;
+      vertical-align: middle;
+    }
+
+    .role {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .mission {
+      margin-top: 18px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--fg);
+      max-width: 44ch;
+    }
+
+    .chips {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--fg);
+      background: #191510;
+    }
+    .chip::before { content: "› "; color: var(--gold-dim); }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--online); }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--online);
+      box-shadow: 0 0 0 0 rgba(127, 212, 139, 0.6);
+      animation: pulse 2s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(127,212,139,0.5); }
+      70%  { box-shadow: 0 0 0 7px rgba(127,212,139,0); }
+      100% { box-shadow: 0 0 0 0 rgba(127,212,139,0); }
+    }
+
+    .footer .meta::before { content: "· "; color: var(--line); }
+
+    @media (max-width: 480px) {
+      .card { padding: 30px 24px 26px; }
+      .name { font-size: 36px; }
+      .name .handle { display: block; margin: 8px 0 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card::before { animation: none; display: none; }
+      .boot span, .reveal { opacity: 1; transform: none; animation: none; }
+      .dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">// Agent Manifest</p>
+
+    <div class="boot">
+      <span class="b1">$ ./deploy jaehyun --role=agent-engineer</span>
+      <span class="b2">→ loading capabilities ............ <span class="ok">ok</span></span>
+      <span class="b3">→ agent <span class="online">online</span></span>
+    </div>
+
+    <div class="reveal">
+      <h1 class="name">재현<span class="handle">@jaehyun429</span></h1>
+      <p class="role">AI Agent Engineer · 자율 에이전트를 만드는 사람</p>
+
+      <p class="mission">
+        LLM을 파인튜닝하고, 브라우저를 직접 조작하는 에이전트를 만듭니다.
+        "지시하면 알아서 끝내는" 시스템을 실제로 굴러가게 하는 데 관심이 많아요.
+      </p>
+
+      <div class="chips">
+        <span class="chip">LLM Fine-tuning</span>
+        <span class="chip">Browser Automation</span>
+        <span class="chip">Audio / Speech Pipelines</span>
+        <span class="chip">Agent Architecture</span>
+      </div>
+
+      <div class="footer">
+        <span class="status"><span class="dot"></span>STATUS: ONLINE</span>
+        <span class="meta">Daejeon, KR</span>
+        <span class="meta">CNU · Data Network Lab</span>
+        <span class="meta">GRAD 2027.02</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
