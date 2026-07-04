@@ -1,0 +1,150 @@
+/* 전반적인 스타일 초기화 및 기본 세팅 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Malgun Gothic', dotum, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 헤더 / 프로필 섹션 */
+.profile-section {
+    background-color: #ffffff;
+    text-align: center;
+    padding: 50px 20px;
+    border-bottom: 1px solid #eef2f5;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #3b82f6;
+}
+
+.profile-section h1 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #3b82f6;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.intro-text {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #64748b;
+}
+
+/* 메인 콘텐츠 스타일 */
+.info-section {
+    margin: 40px 0;
+}
+
+.info-section h2 {
+    font-size: 1.8rem;
+    color: #1e293b;
+    border-left: 5px solid #3b82f6;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+/* 그리드 레이아웃 (카드 형태) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+/* 기술 스택 및 링크 섹션 */
+.skills-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.skills, .links {
+    flex: 1;
+    min-width: 250px;
+}
+
+.skills h3, .links h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+/* 태그 스타일 */
+.tag {
+    display: inline-block;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-right: 5px;
+    margin-bottom: 10px;
+}
+
+/* 링크 스타일 */
+.links a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* 푸터 */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    background-color: #ffffff;
+    border-top: 1px solid #eef2f5;
+}
