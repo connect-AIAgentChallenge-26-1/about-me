@@ -1,0 +1,250 @@
+/* 전반적인 테마 및 기본 스타일 설정 */
+body {
+  background-color: #0d121f;
+  color: #94a3b8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 상단 메인 타이틀 */
+.page-title {
+  color: #64ffda;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* 기본 섹션 구조 */
+.section {
+  width: 100%;
+  max-width: 850px;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  color: #fff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.bar {
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background-color: #64ffda;
+  border-radius: 2px;
+}
+
+/* 프로필 카드 레이아웃 */
+.card {
+  background-color: #171e2e;
+  border: 1px solid #233044;
+  border-radius: 12px;
+  padding: 30px;
+  width: 100%;
+  max-width: 850px;
+  box-sizing: border-box;
+  margin-bottom: 40px;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.profile-photo {
+  border-radius: 50%;
+  border: 2px solid #64ffda;
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.name {
+  color: #fff;
+  margin: 0 0 10px 0;
+  font-size: 1.6rem;
+}
+
+.school {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: normal;
+  margin-left: 10px;
+}
+
+.quote {
+  color: #64ffda;
+  font-weight: bold;
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+}
+
+.bio {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* 프로젝트 그리드 레이아웃 (2열 구성) */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.project-card {
+  background-color: #171e2e;
+  border: 1px solid #233044;
+  border-radius: 12px;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.project-card h4 {
+  color: #fff;
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+}
+
+.project-card p {
+  margin: 0 0 20px 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* 태그 스타일 */
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background-color: #1a2d36;
+  color: #64ffda;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid #224c43;
+}
+
+/* 2열 레이아웃 구조 (자격증, 활동, 스킬, 연락처용) */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 850px;
+}
+
+.two-col .section {
+  background-color: #171e2e;
+  border: 1px solid #233044;
+  border-radius: 12px;
+  padding: 25px;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+/* 자격증 리스트 스타일 */
+.cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cert-list li {
+  background-color: #1e293b;
+  border: 1px solid #2e3e56;
+  padding: 12px 15px;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+/* 활동 리스트 스타일 */
+.activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.activity-list li {
+  border-left: 2px solid #334155;
+  padding-left: 15px;
+}
+
+.activity-title {
+  display: block;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+.activity-desc {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* 기술 스택 알약 모양 스타일 */
+.skills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skill-pill {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #334155;
+}
+
+/* 연락처 스타일 */
+.contact-row {
+  display: flex;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.contact-row:last-child {
+  margin-bottom: 0;
+}
+
+.contact-label {
+  width: 80px;
+  color: #64ffda;
+  font-weight: bold;
+}
+
+/* 하단 카피라이트 */
+footer {
+  margin-top: 40px;
+  font-size: 0.8rem;
+  color: #64748b;
+  text-align: center;
+}
