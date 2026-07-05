@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김예린 | Agent Terminal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="terminal-window" aria-label="김예린 에이전트 터미널 포트폴리오">
+    <header class="terminal-header">
+      <div class="window-controls" aria-hidden="true">
+        <span class="control close"></span>
+        <span class="control minimize"></span>
+        <span class="control maximize"></span>
+      </div>
+      <p class="terminal-title">yerin-agent@portfolio: ~/about-me</p>
+      <div class="header-status" aria-label="에이전트 온라인 상태">
+        <span class="status-dot"></span>
+        agent online
+      </div>
+    </header>
+
+    <section class="terminal-body" aria-label="에이전트 명령어 기반 자기소개 화면">
+      <div class="terminal-topbar">
+        <span>Vanilla HTML · CSS · JavaScript</span>
+        <span>agentic portfolio console</span>
+      </div>
+
+      <section class="agent-dashboard" aria-label="에이전트 상태 패널">
+        <article class="agent-card identity-card">
+          <p class="panel-label">ACTIVE AGENT</p>
+          <h1>YERIN.AGENT</h1>
+          <p>Backend · Cloud · AI Workflow</p>
+          <div class="agent-orbit" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </article>
+
+        <article class="agent-card mission-card">
+          <p class="panel-label">CURRENT MISSION</p>
+          <p class="mission-text">백엔드와 AI 에이전트에 관심 있는 컴퓨터공학과 학생입니다.</p>
+          <div class="metric-row">
+            <span><strong>07</strong> skills</span>
+            <span><strong>02</strong> projects</span>
+            <span><strong>01</strong> hobby</span>
+          </div>
+        </article>
+
+        <article class="agent-card pipeline-card">
+          <p class="panel-label">AGENT PLAN</p>
+          <ol class="agent-plan" aria-label="자동 실행 플랜">
+            <li data-step="whoami"><span></span>Introduce</li>
+            <li data-step="skills"><span></span>Show skills</li>
+            <li data-step="projects"><span></span>Show projects</li>
+            <li data-step="hobby"><span></span>Show hobby</li>
+            <li data-step="contact"><span></span>Open contact</li>
+          </ol>
+        </article>
+      </section>
+
+      <div id="terminalOutput" class="terminal-output" aria-live="polite"></div>
+
+      <form id="terminalForm" class="command-form" autocomplete="off">
+        <label for="terminalInput" class="prompt">yerin-agent:<span>~</span>$</label>
+        <input
+          id="terminalInput"
+          type="text"
+          spellcheck="false"
+          aria-label="터미널 명령어 입력"
+          placeholder="help를 입력해보세요"
+        >
+      </form>
+
+      <p class="terminal-hint">
+        사용 가능한 명령어: <code>help</code>, <code>whoami</code>, <code>skills</code>, <code>projects</code>, <code>hobby</code>, <code>contact</code>, <code>clear</code>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
+
+
+
+
+
+
+
