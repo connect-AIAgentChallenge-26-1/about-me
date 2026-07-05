@@ -1,0 +1,263 @@
+/* ==========================================
+   1. 극미니멀리즘 변수 설정
+========================================== */
+:root {
+    --bg-color: #ffffff;
+    --text-main: #111111;
+    --text-sub: #71717a;
+    --text-light: #a1a1aa;
+    --accent-color: #2563eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a:focus-visible,
+i:focus-visible,
+.icon-item:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ==========================================
+   2. 공통 레이아웃
+========================================== */
+section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 15vw;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+}
+
+.dot {
+    color: var(--accent-color);
+}
+
+/* 등장 애니메이션 (순수 CSS) */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   3. 첫 번째 페이지: Intro
+========================================== */
+.greeting {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.1s forwards;
+}
+
+#page1 h1 {
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.25s forwards;
+}
+
+.user-id {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    color: var(--text-light);
+    font-family: monospace;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.4s forwards;
+}
+
+.scroll-line {
+    position: absolute;
+    bottom: 0;
+    left: 15vw;
+    width: 1px;
+    height: 80px;
+    background-color: #e4e4e7;
+    overflow: hidden;
+}
+
+.scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background-color: var(--accent-color);
+    animation: scrollDrop 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+@keyframes scrollDrop {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100px); }
+}
+
+/* ==========================================
+   4. 두 번째 페이지: About & Links
+========================================== */
+#page2 {
+    flex-direction: row;
+    align-items: flex-start;
+    padding-top: 25vh;
+    justify-content: space-between;
+    gap: 4rem;
+}
+
+.info-section, .link-section {
+    flex: 1;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+}
+
+.link-section {
+    animation-delay: 0.1s;
+}
+
+@supports not (animation-timeline: view()) {
+    .info-section, .link-section {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-item dt {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+}
+
+.info-item dd {
+    font-size: 1.2rem;
+    font-weight: 500;
+    word-break: keep-all;
+}
+
+/* 취미 아이콘 그룹 */
+.icon-group {
+    display: flex;
+    gap: 1.75rem;
+    align-items: flex-start;
+    margin-top: 0.5rem;
+}
+
+.icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-sub);
+    transition: color 0.2s ease, transform 0.2s ease;
+    cursor: default;
+}
+
+.icon-item svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.icon-item:hover {
+    color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.icon-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-sub);
+}
+
+.icon-item:hover .icon-label {
+    color: var(--accent-color);
+}
+
+/* 버튼 형태의 링크 리스트 */
+.link-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.link-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    background-color: #fafafa;
+    border: 1px solid #e4e4e7;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.link-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background-color: rgba(37, 99, 235, 0.02);
+    transform: translateX(5px);
+}
+
+/* 반응형 모바일 레이아웃 */
+@media (max-width: 768px) {
+    #page2 {
+        flex-direction: column;
+        padding-top: 15vh;
+        gap: 3rem;
+    }
+    .info-section, .link-section {
+        width: 100%;
+    }
+    .link-section {
+        padding-top: 3rem;
+        border-top: 1px solid #e4e4e7;
+    }
+}
