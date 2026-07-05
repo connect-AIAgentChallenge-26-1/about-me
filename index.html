@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>배정현 — 자기소개</title>
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF8;
+    --paper: #FFFFFF;
+    --ink: #1B1B1B;
+    --ink-soft: #6B6B62;
+    --line: #DEDBD2;
+    --accent: #1F4B3F;
+    --accent-soft: #E8EFE9;
+    --accent-dim: #8FA79C;
+    --radius: 2px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard', -apple-system, sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  a { color:inherit; text-decoration:none; }
+
+  /* ---------- Layout shell ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns: 240px 1fr;
+    max-width:1180px;
+    margin:0 auto;
+    min-height:100vh;
+  }
+
+  /* ---------- Sidebar / folder tabs ---------- */
+  .sidebar{
+    border-right:1px solid var(--line);
+    padding:48px 28px;
+    position:sticky;
+    top:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  .sidebar-top .mark{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    color:var(--accent-dim);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  .sidebar-top .file-id{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--ink);
+    font-weight:600;
+    margin-bottom:36px;
+    display:block;
+  }
+
+  nav.tabs{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+
+  nav.tabs a{
+    font-size:14px;
+    font-weight:500;
+    padding:11px 12px;
+    border-left:2px solid transparent;
+    color:var(--ink-soft);
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+    transition:all .15s ease;
+    border-radius:0 var(--radius) var(--radius) 0;
+  }
+
+  nav.tabs a .idx{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--accent-dim);
+  }
+
+  nav.tabs a:hover{
+    background:var(--accent-soft);
+    color:var(--ink);
+    border-left-color:var(--accent-dim);
+  }
+
+  nav.tabs a.active{
+    background:var(--accent-soft);
+    color:var(--accent);
+    border-left-color:var(--accent);
+    font-weight:600;
+  }
+
+  .sidebar-bottom{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    line-height:1.8;
+  }
+
+  .status-dot{
+    display:inline-block;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--accent);
+    margin-right:6px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:.35; }
+  }
+
+  /* ---------- Mobile top bar ---------- */
+  .mobile-bar{ display:none; }
+
+  /* ---------- Main content ---------- */
+  main{ padding:64px 56px 40px; }
+
+  section{ padding:88px 0; border-bottom:1px solid var(--line); scroll-margin-top: 24px; }
+  section:last-of-type{ border-bottom:none; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  h2{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    margin-bottom:28px;
+  }
+
+  /* ---------- Hero ---------- */
+  #intro{ padding-top:0; }
+
+  .stamp{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:5px 10px;
+    border-radius:999px;
+    transform:rotate(-2deg);
+    margin-bottom:28px;
+  }
+
+  .hero-name{
+    font-size:56px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    line-height:1.15;
+    margin-bottom:16px;
+  }
+
+  .hero-name span{ color:var(--accent); }
+
+  .hero-pitch{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:560px;
+    margin-bottom:36px;
+  }
+
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    padding-top:24px;
+    border-top:1px dashed var(--line);
+  }
+
+  .meta-row b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- Record list (education / experience) ---------- */
+  .record{
+    display:grid;
+    grid-template-columns: 90px 1fr;
+    gap:24px;
+    padding:24px 0;
+    border-top:1px solid var(--line);
+  }
+  .record:last-child{ padding-bottom:0; }
+
+  .record .rid{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--accent-dim);
+    padding-top:4px;
+  }
+
+  .record h3{
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+
+  .record .period{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+    display:block;
+  }
+
+  .record p{ color:var(--ink-soft); font-size:14.5px; max-width:620px; }
+
+  /* ---------- Projects grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+
+  .card{
+    background:var(--paper);
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .card .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--accent);
+    letter-spacing:.06em;
+  }
+
+  .card h3{ font-size:17px; font-weight:700; }
+  .card p{ font-size:14px; color:var(--ink-soft); flex:1; }
+
+  .card .stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:4px;
+  }
+
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    padding:3px 8px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    border-radius:999px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:32px;
+  }
+
+  .skill-group h4{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:.06em;
+    margin-bottom:14px;
+  }
+
+  .skill-bar{ margin-bottom:14px; }
+  .skill-bar .label{
+    display:flex;
+    justify-content:space-between;
+    font-size:13.5px;
+    margin-bottom:6px;
+  }
+  .skill-bar .track{
+    height:4px;
+    background:var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .skill-bar .fill{
+    height:100%;
+    background:var(--accent);
+    border-radius:2px;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-box{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .contact-links a{
+    font-size:15px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .contact-links a .arrow{ color:var(--accent); transition:transform .15s ease; }
+  .contact-links a:hover .arrow{ transform:translateX(4px); }
+
+  footer{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    padding-top:40px;
+    text-align:right;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    .shell{ grid-template-columns: 1fr; }
+    .sidebar{ display:none; }
+
+    .mobile-bar{
+      display:flex;
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:var(--bg);
+      border-bottom:1px solid var(--line);
+      overflow-x:auto;
+      padding:14px 20px;
+      gap:18px;
+    }
+    .mobile-bar a{
+      font-size:13px;
+      font-weight:500;
+      color:var(--ink-soft);
+      white-space:nowrap;
+      font-family:'JetBrains Mono', monospace;
+    }
+    .mobile-bar a.active{ color:var(--accent); font-weight:700; }
+
+    main{ padding:40px 24px; }
+    .hero-name{ font-size:38px; }
+    .grid{ grid-template-columns: 1fr; }
+    .skill-groups{ grid-template-columns: 1fr 1fr; }
+    .record{ grid-template-columns: 1fr; gap:6px; }
+  }
+
+  @media (max-width:480px){
+    .skill-groups{ grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    * { animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar mono">
+  <a href="#intro">01 소개</a>
+  <a href="#education">02 학력</a>
+  <a href="#experience">03 경험</a>
+  <a href="#projects">04 프로젝트</a>
+  <a href="#skills">05 스킬</a>
+  <a href="#contact">06 연락처</a>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <span class="mark">PROFILE FILE</span>
+      <span class="file-id">NO. 2026-0705</span>
+      <nav class="tabs" id="tabs">
+        <a href="#intro" class="active"><span class="idx">01</span>소개</a>
+        <a href="#education"><span class="idx">02</span>학력</a>
+        <a href="#experience"><span class="idx">03</span>경험</a>
+        <a href="#projects"><span class="idx">04</span>프로젝트</a>
+        <a href="#skills"><span class="idx">05</span>스킬</a>
+        <a href="#contact"><span class="idx">06</span>연락처</a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div><span class="status-dot"></span>STATUS: OPEN TO WORK</div>
+      <div>LAST UPDATE: 2026.07</div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="intro">
+      <span class="stamp">지원 서류 · 자기소개</span>
+      <h1 class="hero-name">안녕하세요,<br><span>배정현</span>입니다.</h1>
+      <p class="hero-pitch">
+        다양한 지식 습득과 기술에 뒤처지지 않고 싶은 배정현입니다.
+        ai에이전트 활동을 통해 뭐든지 만들 수 있는 개발자가 되고 싶습니다.
+      </p>
+      <div class="meta-row">
+        <span><b>전공</b> 바이오시스템공학과</span>
+        <span><b>희망 직무</b> 스마트팜 개발자</span>
+        <span><b>지역</b> 춘천</span>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="eyebrow">EDUCATION</div>
+      <h2>학력</h2>
+
+      <div class="record">
+        <span class="rid mono">ED-01</span>
+        <div>
+          <h3>강원대학교 바이오시스템공학과</h3>
+          <span class="period mono">2학년 재학중</span>
+          <p>3d캐드 설계부터 전기전자, 역학까지 다양한 분야를 학습중입니다</p>
+        </div>
+      </div>
+
+
+    <section id="experience">
+      <div class="eyebrow">EXPERIENCE</div>
+      <h2>경험</h2>
+
+      <div class="record">
+        <span class="rid mono">EX-01</span>
+        <div>
+          <h3>아두이노 활용하여 스마트팜 모델 만들기</h3>
+          <span class="period mono">2022.03 — 2022.08</span>
+          <p>ai의 발전이 없던 시절 블록코딩으로 앱 개발을, 아두이노 코딩과 다양한 부품 회로 연결로 간단한 스마트팜 모델을 만들어 ffk 지역대회 수상 이력이 있습니다. </p>
+        </div>
+      </div>
+
+      <div class="record">
+        <span class="rid mono">EX-02</span>
+        <div>
+          <h3>과동아리 그린루프</h3>
+          <span class="period mono">2026.03 — 2026.07</span>
+          <p>라즈베리 파이 기반 로봇 제어 및 개발 동아리 활동을 하고 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="eyebrow">PROJECTS</div>
+      <h2>프로젝트</h2>
+
+    <section id="skills">
+      <div class="eyebrow">SKILLS</div>
+      <h2>스킬</h2>
+
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h4>LANGUAGE</h4>
+          <div class="skill-bar">
+            <div class="label"><span>Java</span><span class="mono">20%</span></div>
+            <div class="track"><div class="fill" style="width:20%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="label"><span>Python</span><span class="mono">40%</span></div>
+            <div class="track"><div class="fill" style="width:40%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="label"><span>JavaScript</span><span class="mono">30%</span></div>
+            <div class="track"><div class="fill" style="width:30%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4>FRAMEWORK</h4>
+          <div class="skill-bar">
+            <div class="label"><span>Spring Boot</span><span class="mono">20%</span></div>
+            <div class="track"><div class="fill" style="width:20%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="label"><span>FastAPI</span><span class="mono">40%</span></div>
+            <div class="track"><div class="fill" style="width:40%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="label"><span>React</span><span class="mono">30%</span></div>
+            <div class="track"><div class="fill" style="width:30%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4>TOOL / ETC</h4>
+          <div class="skill-bar">
+            <div class="label"><span>Git / GitHub</span><span class="mono">10%</span></div>
+            <div class="track"><div class="fill" style="width:10%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="label"><span>Docker</span><span class="mono">25%</span></div>
+            <div class="track"><div class="fill" style="width:25%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="label"><span>AWS</span><span class="mono">10%</span></div>
+            <div class="track"><div class="fill" style="width:10%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="eyebrow">CONTACT</div>
+      <h2>연락처</h2>
+
+      <div class="contact-box">
+        <p class="hero-pitch" style="margin-bottom:0;">
+          아직은 많이 모자라지만 점점 성장하는 인재가 되겠습니다.
+        </p>
+        <div class="contact-links">
+          <a href="202312604@kangwon.ac.kr">202312604@kangwon.ac.kr <span class="arrow">→</span></a>
+          <a href="https://github.com/baejh3333-del" target="_blank" rel="noopener">https://github.com/baejh3333-del <span class="arrow">→</span></a>
+          <a href="tel:01028952756">010-2895-2756 <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <footer>KIM SEONGJANG / RESUME FILE / 2026</footer>
+    </section>
+  </main>
+</div>
+
+<script>
+  // 스크롤 위치에 따라 사이드바 & 모바일 탭 active 표시
+  const sections = document.querySelectorAll('main section');
+  const tabLinks = document.querySelectorAll('#tabs a, .mobile-bar a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.getAttribute('id');
+        tabLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
