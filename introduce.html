@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김아영 자기소개서</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" />
+<style>
+  :root{
+    --sidebar: #029d4a;
+    --sidebar-line: #04b455;
+    --sidebar-text: #d4f5e0;
+    --bg: #eef0f5;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #8a90a3;
+    --accent: #03c75a;
+    --accent-soft: #e5f9ed;
+    --shadow: 0 1px 2px rgba(20,25,45,0.04), 0 8px 24px rgba(20,25,45,0.06);
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'PretendardVariable','Pretendard',-apple-system,sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout{
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    color: var(--sidebar-text);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .brand{ margin-bottom: 36px; }
+  .brand .name{
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .brand .role{
+    font-size: 11.5px;
+    color: #d4f5e0;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+  .nav{ display: flex; flex-direction: column; gap: 3px; }
+  .nav-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #fff;
+    background: rgba(255,255,255,0.14);
+    font-weight: 600;
+  }
+  .nav-item svg{ flex-shrink: 0; }
+  .sidebar-footer{
+    margin-top: auto;
+    border-top: 1px solid var(--sidebar-line);
+    padding-top: 16px;
+    font-size: 12px;
+    color: #d4f5e0;
+    line-height: 1.6;
+  }
+
+  /* MAIN */
+  .main{ flex: 1; padding: 40px 44px 80px; max-width: 900px; }
+
+  .badge{
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  .headline{
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .sub{ color: var(--muted); font-size: 14.5px; margin-bottom: 28px; }
+
+  /* STAT ROW */
+  .stat-row{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .stat-card{
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+  .stat-card .k{ font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .stat-card .v{ font-size: 18px; font-weight: 700; }
+
+  /* GRID */
+  .grid-2{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .card{
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+  }
+  .card-title{
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .card p{ font-size: 14.5px; line-height: 1.75; margin: 0; }
+
+  /* SKILL LIST */
+  .skill-item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .skill-item + .skill-item{ border-top: 1px solid #f0f1f5; }
+  .sq{
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+  }
+  .sq.blue{ background: #03c75a; }
+  .sq.orange{ background: #f5a623; }
+  .sq.teal{ background: #17b3a3; }
+  .sq.pink{ background: #ef5da8; }
+  .skill-item .t{ font-size: 14px; font-weight: 600; }
+  .skill-item .d{ font-size: 12px; color: var(--muted); }
+
+  /* PROGRESS */
+  .progress-block{ margin-bottom: 16px; }
+  .progress-block:last-child{ margin-bottom: 0; }
+  .progress-label{
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+  }
+  .progress-label .pct{ font-weight: 700; color: var(--accent); }
+  .bar-bg{
+    height: 8px;
+    background: #eef0f5;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill{ height: 100%; border-radius: 99px; background: var(--accent); }
+
+  footer{
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 30px;
+  }
+
+  @media (max-width: 720px){
+    .sidebar{ display: none; }
+    .stat-row{ grid-template-columns: repeat(2,1fr); }
+    .grid-2{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="name">KIM_AYEONG</div>
+      <div class="role">SELF INTRODUCTION</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> 기본 정보</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg> 기술 스킬</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> 성격</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> 지원 동기</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> 앞으로의 방향</div>
+    </nav>
+    <div class="sidebar-footer">
+      충남대학교<br>컴퓨터융합학과
+    </div>
+  </aside>
+
+  <main class="main">
+    <span class="badge">PROFILE OVERVIEW</span>
+    <div class="headline">김아영</div>
+    <div class="sub">충남대학교 · 컴퓨터융합학과</div>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="k">나이</div><div class="v">21세</div></div>
+      <div class="stat-card"><div class="k">성별</div><div class="v">여자</div></div>
+      <div class="stat-card"><div class="k">학교</div><div class="v">충남대학교</div></div>
+      <div class="stat-card"><div class="k">전공</div><div class="v">컴퓨터융합학과</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">기술 스킬</div>
+        <div class="skill-item">
+          <div class="sq blue">P</div>
+          <div><div class="t">Python</div><div class="d">주 사용 언어</div></div>
+        </div>
+        <div class="skill-item">
+          <div class="sq orange">J</div>
+          <div><div class="t">Java</div><div class="d">주 사용 언어</div></div>
+        </div>
+        <div class="skill-item">
+          <div class="sq teal">V</div>
+          <div><div class="t">VS Code</div><div class="d">개발 환경</div></div>
+        </div>
+        <div class="skill-item">
+          <div class="sq pink">I</div>
+          <div><div class="t">IntelliJ</div><div class="d">개발 환경</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">성격</div>
+        <p>목표가 정해지면 타협하지 않고 끝까지 밀고 나가는 끈기와 실행력이 저의 강점입니다. 맡은 바 책임을 다하는 것에 그치지 않고, 최선의 결과를 위해 집요하게 몰입하여 늘 스스로 뚜렷한 성장을 위해 노력해왔습니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title">지원 동기</div>
+      <p>프로그래밍을 하며 AI는 없어서는 안 될 파트너가 되었습니다. AI에 전적으로 의존하다 겪은 시행착오를 통해, 문제를 명확히 정의하는 능력이 본질임을 깨달았습니다. 이후 실무에서는 AI를 어떻게 다루는지 더 깊이 알고 싶어졌습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">앞으로의 방향</div>
+      <p>양자신경망(QNN)에 대해 공부해나가고 싶습니다.</p>
+    </div>
+
+    <footer>김아영 · 충남대학교 컴퓨터융합학과</footer>
+  </main>
+
+</div>
+</body>
+</html>
