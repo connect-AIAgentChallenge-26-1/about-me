@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>박소현 | About Me</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      /* Color Palette */
+      --bg-main: #f8f9fa;
+      --bg-card: #ffffff;
+      --text-main: #111111;
+      --text-muted: #555558;
+      --text-light: #8e8e93;
+      --border-color: #e5e5ea;
+
+      /* Accent Colors */
+      --accent-primary: #2563eb;
+
+      /* Tag Colors */
+      --tag-backend-bg: #e0f2fe; --tag-backend-text: #0369a1;
+      --tag-infra-bg: #f3e8ff; --tag-infra-text: #6b21a8;
+      --tag-ai-bg: #ecfdf5; --tag-ai-text: #059669;
+      --tag-front-bg: #ffedd5; --tag-front-text: #c2410c;
+
+      /* UI Elements */
+      --radius-sm: 8px;
+      --radius-md: 18px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Reset & Base Setup */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Navigation ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 249, 250, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    /* ── Profile Section ── */
+    .profile-section {
+      padding: 80px 0 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .profile-name {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .profile-bio {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      line-height: 1.7;
+    }
+
+    .profile-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .btn-icon:hover {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .interest-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    .interest-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .interest-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .interest-badge:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: var(--shadow-md);
+    }
+
+    .interest-badge::before {
+      content: '#';
+      color: var(--accent-primary);
+      margin-right: 4px;
+      font-weight: 800;
+    }
+
+    /* ── Section Common ── */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .tag.backend { background: var(--tag-backend-bg); color: var(--tag-backend-text); }
+    .tag.infra { background: var(--tag-infra-bg); color: var(--tag-infra-text); }
+    .tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai-text); }
+    .tag.front { background: var(--tag-front-bg); color: var(--tag-front-text); }
+
+    /* ── Projects (1열 가로 배치 리스트) ── */
+    .project-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: row; /* 콘텐츠 좌측, 메타정보 우측 가로 배치 */
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-content {
+      flex: 1;
+    }
+
+    .project-sidebar {
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-period {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .project-role {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .project-role::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .project-git-link {
+      color: var(--text-light);
+      transition: color 0.2s ease;
+      display: flex;
+    }
+
+    .project-git-link:hover {
+      color: var(--text-main);
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .project-summary {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 16px;
+    }
+
+    .project-desc-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .project-desc-text ul {
+      padding-left: 18px;
+      margin-top: 10px;
+      list-style-type: disc;
+    }
+
+    .project-desc-text li {
+      margin-bottom: 6px;
+    }
+
+    .project-card .skill-tags {
+      justify-content: flex-end; /* 우측 사이드바 내 태그 정렬 */
+    }
+
+    /* ── Experience & Education ── */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      background: var(--bg-card);
+      padding: 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .history-date {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .history-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .history-org {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+
+    .history-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 50px 0;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 940px) {
+      .nav-links { display: none; }
+
+      .project-card {
+        flex-direction: column; /* 모바일에서는 다시 세로로 배치 */
+        padding: 28px 24px;
+        gap: 24px;
+      }
+      .project-sidebar {
+        width: 100%;
+        align-items: flex-start;
+      }
+      .project-top {
+        width: 100%;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .project-card .skill-tags {
+        justify-content: flex-start;
+      }
+
+      .history-item { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-logo">Sohyun Park.</div>
+      <ul class="nav-links">
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#history">Experience</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <header class="profile-section" id="profile">
+      <h1 class="profile-name">박소현</h1>
+      <p class="profile-bio">
+        데이터 파이프라인을 구축하고, 이를 서버에 안정적으로 연동하는 과정에 관심이 많습니다.<br>인프라 운영과 비즈니스 로직 설계, AI 에이전트 개발을 함께 공부하고 있습니다.
+      </p>
+
+      <div class="profile-links">
+        <a href="https://github.com/culyrh" target="_blank" class="btn-icon" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        </a>
+        <a href="mailto:ict_701@naver.com" class="btn-icon" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.01L12 12l8-5.99V6H4zm16 2.24-7.4 5.55a1 1 0 0 1-1.2 0L4 8.24V18h16V8.24z"/></svg>
+        </a>
+      </div>
+
+      <p class="interest-label">관심 분야</p>
+      <div class="interest-badges">
+        <span class="interest-badge">Backend</span>
+        <span class="interest-badge">데이터 파이프라인 (ETL)</span>
+        <span class="interest-badge">RAG</span>
+        <span class="interest-badge">AI Agent</span>
+      </div>
+
+    </header>
+
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills</h2>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <h3 class="skill-title">Backend & DB</h3>
+          <div class="skill-tags">
+            <span class="tag backend">Java</span>
+            <span class="tag backend">Spring Boot</span>
+            <span class="tag backend">Python</span>
+            <span class="tag backend">PostgreSQL</span>
+            <span class="tag backend">MySQL</span>
+            <span class="tag backend">WebSocket</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-title">Infra & DevOps</h3>
+          <div class="skill-tags">
+            <span class="tag infra">Docker</span>
+            <span class="tag infra">GitHub Actions</span>
+            <span class="tag infra">AWS</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-title">AI & Data</h3>
+          <div class="skill-tags">
+            <span class="tag ai">LangChain</span>
+            <span class="tag ai">RAG</span>
+            <span class="tag ai">LLM</span>
+            <span class="tag ai">ML</span>
+            <span class="tag ai">STT / TTS</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-title">Frontend & Etc</h3>
+          <div class="skill-tags">
+            <span class="tag front">React</span>
+            <span class="tag front">JavaScript</span>
+            <span class="tag front">TypeScript</span>
+            <span class="tag front">Flutter</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <div class="project-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-content">
+            <h3 class="project-title">영양성분 기반 상품 검색·비교 플랫폼</h3>
+            <p class="project-summary">NutriUniv(영양대학)</p>
+            <div class="project-desc-text">
+              대용량 상품·영양정보 데이터를 검색/필터링하고, 구매 링크를 자동 생성하여 제휴·커미션 수익을 창출하는 커머스 플랫폼입니다.
+              <ul>
+                <li>상품 검색·필터링 기능 구현 (Elasticsearch 활용)</li>
+                <li>쿠팡파트너스 API 연동 및 제휴 링크 자동 생성</li>
+                <li>대용량 상품 데이터 일괄 업로드 자동화</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="project-sidebar">
+            <div class="project-top">
+              <span class="project-period">진행 중 · 창업동아리 협업 프로젝트</span>
+              <a href="https://github.com/culyrh/nutri" target="_blank" class="project-git-link" title="GitHub Repository">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              </a>
+            </div>
+            <span class="project-role">백엔드 담당</span>
+            <div class="skill-tags">
+              <span class="tag backend">Java</span>
+              <span class="tag backend">Spring Boot</span>
+              <span class="tag front">TypeScript</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-content">
+            <h3 class="project-title">키오스크 음성주문 에이전트 개발</h3>
+            <p class="project-summary">RAG 기반 키오스크 음성주문 시스템</p>
+            <div class="project-desc-text">
+              터치 조작 없이 자연어 음성만으로 주문 처리가 가능한 주문 에이전트를 구축했습니다.
+              <ul>
+                <li>Agentic RAG 기반 의미 검색(ChromaDB)·조건 필터(SQLite) 분기 로직 구현</li>
+                <li>Whisper STT·Silero VAD·TTS 기반 실시간 음성 처리 파이프라인 구축</li>
+                <li>FastAPI WebSocket 기반 스트리밍 추론 서버</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="project-sidebar">
+            <div class="project-top">
+              <span class="project-period">2026. 1학기 산학협력 캡스톤</span>
+              <a href="https://github.com/culyrh/agentic-kiosk" target="_blank" class="project-git-link" title="GitHub Repository">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              </a>
+            </div>
+            <span class="project-role">음성처리·에이전트 담당</span>
+            <div class="skill-tags">
+              <span class="tag backend">Python</span>
+              <span class="tag backend">FastAPI</span>
+              <span class="tag ai">LangChain</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="section-header">
+        <h2 class="section-title">Experience & Education</h2>
+      </div>
+      <div class="history-list">
+
+        <div class="history-item">
+          <div class="history-date">졸업 예정</div>
+          <div>
+            <h3 class="history-title">전북대학교 컴퓨터공학부</h3>
+            <p class="history-desc">생명과학과 부전공</p>
+          </div>
+        </div>
+
+        <div class="history-item">
+          <div class="history-date">활동 중</div>
+          <div>
+            <h3 class="history-title">LIKELION (멋쟁이사자처럼) 14기</h3>
+            <p class="history-org">전국 연합 IT 개발 동아리</p>
+            <p class="history-desc">공모전 참여 및 백엔드 스터디 진행</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Sohyun Park. All rights reserved.</p>
+    <p>Contact : ict_701@naver.com</p>
+  </footer>
+
+</body>
+</html>
