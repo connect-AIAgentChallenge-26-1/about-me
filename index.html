@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마음 — Player Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black:   #0d0d0d;
+      --dark:    #1a1a2e;
+      --panel:   #16213e;
+      --border:  #e2b714;
+      --green:   #39ff14;
+      --blue:    #00d4ff;
+      --pink:    #ff6ec7;
+      --white:   #f0f0f0;
+      --gray:    #888;
+      --hp:      #ff4444;
+      --exp:     #ffaa00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    /* 배경 도트 패턴 */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, #ffffff08 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    /* ── 픽셀 박스 공통 ── */
+    .pixel-box {
+      background: var(--panel);
+      border: 4px solid var(--border);
+      image-rendering: pixelated;
+      /* 픽셀 모서리 효과 */
+      clip-path: polygon(
+        0 4px, 4px 4px, 4px 0,
+        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+        0 calc(100% - 4px)
+      );
+      padding: 20px;
+    }
+
+    /* ── 상단 타이틀 바 ── */
+    .title-bar {
+      background: var(--border);
+      color: var(--black);
+      text-align: center;
+      padding: 10px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+      clip-path: polygon(
+        0 4px, 4px 4px, 4px 0,
+        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+        0 calc(100% - 4px)
+      );
+    }
+
+    /* ── 메인 레이아웃 ── */
+    .main-panel {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* ── 캐릭터 패널 ── */
+    .char-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sprite-box {
+      background: var(--panel);
+      border: 4px solid var(--border);
+      clip-path: polygon(
+        0 4px, 4px 4px, 4px 0,
+        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+        0 calc(100% - 4px)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    /* 픽셀 캐릭터 (CSS 그리기) */
+    .pixel-char {
+      display: grid;
+      grid-template-columns: repeat(10, 10px);
+      grid-template-rows: repeat(16, 10px);
+      gap: 0;
+    }
+    .pixel-char span {
+      display: block;
+      width: 10px;
+      height: 10px;
+    }
+
+    .name-plate {
+      background: var(--border);
+      color: var(--black);
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 11px;
+      clip-path: polygon(
+        0 4px, 4px 4px, 4px 0,
+        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+        0 calc(100% - 4px)
+      );
+    }
+
+    /* ── 스탯 패널 ── */
+    .stats-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-section { padding: 14px 16px; }
+
+    .section-title {
+      color: var(--border);
+      font-size: 8px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+      opacity: 0.4;
+    }
+
+    /* HP / EXP 바 */
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bar-label {
+      font-size: 7px;
+      color: var(--gray);
+      width: 28px;
+      flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: #333;
+      border: 2px solid #555;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      position: relative;
+    }
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 40%;
+      background: rgba(255,255,255,0.2);
+    }
+    .bar-fill.hp   { background: var(--hp);  width: 88%; }
+    .bar-fill.exp  { background: var(--exp); width: 62%; }
+    .bar-val {
+      font-size: 7px;
+      color: var(--gray);
+      width: 40px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* 스탯 테이블 */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 2px solid #ffffff0a;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-key {
+      color: var(--blue);
+      font-size: 8px;
+    }
+    .stat-val {
+      color: var(--green);
+      font-size: 8px;
+    }
+    .stat-stars {
+      color: var(--border);
+      font-size: 10px;
+      letter-spacing: -1px;
+    }
+
+    /* ── 아이템 인벤토리 ── */
+    .inventory {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .inv-slot {
+      background: #0d0d0d;
+      border: 2px solid #333;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: default;
+      transition: border-color 0.1s;
+      padding: 6px;
+    }
+    .inv-slot:hover { border-color: var(--border); }
+    .inv-slot .icon { font-size: 22px; }
+    .inv-slot .item-name {
+      font-size: 6px;
+      color: var(--gray);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── 하단 링크 패널 ── */
+    .link-panel {
+      padding: 14px 16px;
+    }
+    .github-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--black);
+      border: 2px solid var(--green);
+      color: var(--green);
+      text-decoration: none;
+      padding: 10px 14px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      cursor: pointer;
+      transition: background 0.1s, color 0.1s;
+      clip-path: polygon(
+        0 3px, 3px 3px, 3px 0,
+        calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px,
+        100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+        calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px),
+        0 calc(100% - 3px)
+      );
+    }
+    .github-btn:hover {
+      background: var(--green);
+      color: var(--black);
+    }
+    .github-btn .arrow { animation: blink 1s step-end infinite; }
+
+    /* ── 하단 상태 바 ── */
+    .status-bar {
+      background: var(--dark);
+      border: 4px solid var(--border);
+      clip-path: polygon(
+        0 4px, 4px 4px, 4px 0,
+        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+        0 calc(100% - 4px)
+      );
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--white);
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+    .status-text {
+      font-size: 8px;
+      color: var(--white);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* 스캔라인 오버레이 */
+    .scanlines {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.07) 3px,
+        rgba(0,0,0,0.07) 4px
+      );
+    }
+
+    /* ── 반응형 ── */
+    @media (max-width: 480px) {
+      .main-panel { grid-template-columns: 1fr; }
+      .pixel-char { grid-template-columns: repeat(10, 8px); grid-template-rows: repeat(16, 8px); }
+      .pixel-char span { width: 8px; height: 8px; }
+      .inventory { grid-template-columns: repeat(4, 1fr); }
+      body { font-size: 9px; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<div class="screen">
+
+  <!-- 타이틀 바 -->
+  <div class="title-bar">★ PLAYER PROFILE ★</div>
+
+  <!-- 메인 패널 -->
+  <div class="main-panel">
+
+    <!-- 왼쪽: 캐릭터 -->
+    <div class="char-panel">
+      <div class="sprite-box">
+        <!-- 픽셀 캐릭터 SVG -->
+        <svg width="80" height="120" viewBox="0 0 10 15" style="image-rendering:pixelated;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 머리 -->
+          <rect x="3" y="0" width="4" height="1" fill="#f5c89a"/>
+          <rect x="2" y="1" width="6" height="4" fill="#f5c89a"/>
+          <!-- 눈 -->
+          <rect x="3" y="2" width="1" height="1" fill="#1a1a2e"/>
+          <rect x="6" y="2" width="1" height="1" fill="#1a1a2e"/>
+          <!-- 입 -->
+          <rect x="4" y="4" width="2" height="1" fill="#cc6666"/>
+          <!-- 머리카락 -->
+          <rect x="2" y="0" width="6" height="2" fill="#3b2314"/>
+          <rect x="2" y="2" width="1" height="1" fill="#3b2314"/>
+          <rect x="7" y="2" width="1" height="1" fill="#3b2314"/>
+          <!-- 몸 -->
+          <rect x="2" y="5" width="6" height="5" fill="#4a90d9"/>
+          <!-- 칼라 -->
+          <rect x="4" y="5" width="2" height="1" fill="#ffffff"/>
+          <!-- 팔 -->
+          <rect x="0" y="5" width="2" height="4" fill="#4a90d9"/>
+          <rect x="8" y="5" width="2" height="4" fill="#4a90d9"/>
+          <!-- 손 -->
+          <rect x="0" y="9" width="2" height="1" fill="#f5c89a"/>
+          <rect x="8" y="9" width="2" height="1" fill="#f5c89a"/>
+          <!-- 다리 -->
+          <rect x="2" y="10" width="2" height="4" fill="#2c3e50"/>
+          <rect x="6" y="10" width="2" height="4" fill="#2c3e50"/>
+          <!-- 신발 -->
+          <rect x="1" y="13" width="3" height="1" fill="#1a1a2e"/>
+          <rect x="6" y="13" width="3" height="1" fill="#1a1a2e"/>
+        </svg>
+      </div>
+      <div class="name-plate">마 음</div>
+    </div>
+
+    <!-- 오른쪽: 스탯 -->
+    <div class="stats-panel">
+      <div class="pixel-box stat-section">
+        <div class="section-title">STATUS</div>
+
+        <div class="bar-row">
+          <span class="bar-label">HP</span>
+          <div class="bar-track"><div class="bar-fill hp"></div></div>
+          <span class="bar-val">88/100</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">EXP</span>
+          <div class="bar-track"><div class="bar-fill exp"></div></div>
+          <span class="bar-val">62/100</span>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="stat-row">
+            <span class="stat-key">NAME</span>
+            <span class="stat-val">마음</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">CLASS</span>
+            <span class="stat-val">학생</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">GUILD</span>
+            <span class="stat-val" style="font-size:7px;">전북대학교</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-key">LV</span>
+            <span class="stat-val">대학생</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 스킬 & 아이템 -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:4px;">
+
+    <!-- 스킬 -->
+    <div class="pixel-box stat-section">
+      <div class="section-title">SKILLS</div>
+      <div class="stat-row">
+        <span class="stat-key" style="font-size:7px;">코딩</span>
+        <span class="stat-stars">★★★☆☆</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key" style="font-size:7px;">학습</span>
+        <span class="stat-stars">★★★★☆</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key" style="font-size:7px;">성장</span>
+        <span class="stat-stars">★★★★★</span>
+      </div>
+    </div>
+
+    <!-- 인벤토리 -->
+    <div class="pixel-box stat-section">
+      <div class="section-title">INVENTORY</div>
+      <div class="inventory">
+        <div class="inv-slot">
+          <span class="icon">🍔</span>
+          <span class="item-name">햄버거</span>
+        </div>
+        <div class="inv-slot">
+          <span class="icon">💻</span>
+          <span class="item-name">노트북</span>
+        </div>
+        <div class="inv-slot">
+          <span class="icon">📚</span>
+          <span class="item-name">전공책</span>
+        </div>
+        <div class="inv-slot">
+          <span class="icon">🎮</span>
+          <span class="item-name">게임기</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub 링크 -->
+  <div class="pixel-box link-panel" style="margin-bottom:4px;">
+    <div class="section-title">SOCIAL LINK</div>
+    <a href="https://github.com/maeumum" target="_blank" rel="noopener" class="github-btn">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink:0;image-rendering:pixelated;">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+          0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+          -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+          .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+          -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
+          .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+          .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
+          0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+      github.com/maeumum
+      <span class="arrow" style="margin-left:auto;">▶</span>
+    </a>
+  </div>
+
+  <!-- 상태 바 -->
+  <div class="status-bar">
+    <span class="cursor"></span>
+    <span class="status-text">READY TO PLAY...</span>
+  </div>
+
+</div>
+</body>
+</html>
