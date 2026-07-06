@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">&#44608;&#49436;&#51456; &#51088;&#44592;&#49548;&#44060; &#52852;&#46300;</title>
+  <desc id="desc">&#44221;&#48513;&#45824; &#44148;&#52629;&#54617;&#44284; &#44608;&#49436;&#51456;&#51032; &#51088;&#44592;&#49548;&#44060; &#52852;&#46300;&#51077;&#45768;&#45796;.</desc>
+  <rect width="1280" height="800" fill="#f7f5ef" />
+  <rect x="48" y="52" width="1184" height="696" rx="30" fill="#fffefa" />
+  <path d="M72 512h1136" stroke="#e6e1d7" stroke-width="3" />
+
+  <text
+    x="90"
+    y="143"
+    fill="#222222"
+    font-family="'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+    font-size="64"
+    font-weight="800"
+    letter-spacing="0"
+  >&#44608;&#49436;&#51456;</text>
+
+  <text
+    x="92"
+    y="242"
+    fill="#5f6570"
+    font-family="'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+    font-size="38"
+    font-weight="600"
+    letter-spacing="0"
+  >&#44221;&#48513;&#45824; &#44148;&#52629;&#54617;&#44284;</text>
+
+  <text
+    x="92"
+    y="355"
+    fill="#30343b"
+    font-family="'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+    font-size="38"
+    font-weight="700"
+    letter-spacing="0"
+  >&#53076;&#46377;&#50640; &#45824;&#54644; &#51096; &#47784;&#47476;&#44256;, Codex&#47484; &#53685;&#54644; &#48148;&#51060;&#48652;&#53076;&#46377;&#51004;&#47196;</text>
+
+  <text
+    x="92"
+    y="418"
+    fill="#30343b"
+    font-family="'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+    font-size="38"
+    font-weight="700"
+    letter-spacing="0"
+  >&#44277;&#54617;&#49444;&#44228;&#50640; &#54596;&#50836;&#54620; &#44592;&#49696;&#51012; &#44396;&#54788;&#54616;&#44256; &#49910;&#44256;</text>
+
+  <text
+    x="92"
+    y="481"
+    fill="#30343b"
+    font-family="'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+    font-size="38"
+    font-weight="700"
+    letter-spacing="0"
+  >&#47566;&#51060; &#48176;&#50864;&#44256; &#49910;&#49845;&#45768;&#45796;.</text>
+
+  <text
+    x="92"
+    y="610"
+    fill="#3d424b"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="34"
+    font-weight="800"
+    letter-spacing="4"
+  >STACK</text>
+
+  <g font-family="'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-size="30" font-weight="700" fill="#62746e">
+    <rect x="90" y="662" width="156" height="68" rx="12" fill="#eef5ef" />
+    <text x="128" y="706">Codex</text>
+
+    <rect x="270" y="662" width="210" height="68" rx="12" fill="#eef5ef" />
+    <text x="311" y="706">&#48148;&#51060;&#48652;&#53076;&#46377;</text>
+
+    <rect x="504" y="662" width="188" height="68" rx="12" fill="#eef5ef" />
+    <text x="548" y="706">&#44277;&#54617;&#49444;&#44228;</text>
+
+    <rect x="716" y="662" width="132" height="68" rx="12" fill="#eef5ef" />
+    <text x="751" y="706">&#44148;&#52629;</text>
+
+    <rect x="872" y="662" width="132" height="68" rx="12" fill="#eef5ef" />
+    <text x="907" y="706">&#48176;&#50880;</text>
+  </g>
+</svg>
