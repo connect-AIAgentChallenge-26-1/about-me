@@ -1,0 +1,173 @@
+body {
+  margin: 0;
+  padding: 40px;
+
+  background-color: #f8f4ff;
+
+  font-family: Arial, sans-serif;
+
+  color: #5f5a68;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.title {
+  text-align: center;
+
+  color: #a78bfa;
+
+  margin-bottom: 40px;
+
+  font-size: 40px;
+
+  font-weight: bold;
+}
+
+.profile-card {
+  background-color: white;
+
+  border-radius: 30px;
+
+  padding: 40px;
+
+  display: flex;
+
+  gap: 40px;
+
+  align-items: center;
+
+  box-shadow: 0 8px 25px rgba(167, 139, 250, 0.12);
+
+  margin-bottom: 35px;
+}
+
+.profile-img {
+  width: 180px;
+
+  height: 180px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 6px solid #efe6ff;
+}
+
+.profile-text {
+  flex: 1;
+}
+
+.name-box {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.name-box h2 {
+  margin: 0;
+
+  font-size: 36px;
+
+  color: #7b6d8d;
+}
+
+.name-box span {
+  background-color: #f3edff;
+
+  color: #9f8dd8;
+
+  padding: 8px 15px;
+
+  border-radius: 20px;
+
+  font-size: 14px;
+
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #f7f2ff;
+
+  padding: 15px 20px;
+
+  border-radius: 15px;
+
+  color: #9f8dd8;
+
+  font-weight: bold;
+
+  margin-top: 20px;
+}
+
+.section {
+  background-color: white;
+
+  border-radius: 25px;
+
+  padding: 30px;
+
+  margin-bottom: 30px;
+
+  box-shadow: 0 8px 25px rgba(167, 139, 250, 0.08);
+}
+
+.activity-card {
+  background-color: #fcfaff;
+
+  border: 2px solid #f0e8ff;
+
+  border-radius: 20px;
+
+  padding: 25px;
+
+  margin-top: 20px;
+}
+
+.sub {
+  color: #a78bfa;
+
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+}
+
+.info-card {
+  background-color: white;
+
+  border-radius: 25px;
+
+  padding: 30px;
+
+  box-shadow: 0 8px 25px rgba(167, 139, 250, 0.08);
+}
+
+.major-text {
+  font-size: 20px;
+
+  font-weight: bold;
+
+  color: #9f8dd8;
+
+  margin-bottom: 10px;
+}
+
+.info-card h3 {
+  color: #8f7cc7;
+}
+
+ul {
+  padding-left: 20px;
+
+  line-height: 2;
+}
