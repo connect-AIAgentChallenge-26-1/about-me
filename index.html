@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>angelnumb8r_김민솔-저를 세 가지 요소로 표현해 봤습니다.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="sky">
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="eyebrow">AI Agent Challenge · 나의 첫 PR</p>
+      <h1>안녕하세요,<br><span class="highlight">김민솔</span> 입니다</h1>
+      <p class="tagline">제주대학교 인공지능학과,<br>
+      AI를 잘 다루는 법을 배우고자 참가하였습니다.</p>
+      <div class="scroll-cue">↓ 이야기 계속 보기</div>
+    </section>
+
+    <!-- About -->
+    <section class="chapter">
+      <p class="chapter-mark">✦ Chapter 1</p>
+      <h2>저를 대표하는 세 가지 요소</h2>
+      <div class="cards">
+        <article class="card card-blue">
+          <span class="card-icon">🎨</span>
+          <h3>미술</h3>
+          <p>어릴 때부터 그림을 그리는 걸 좋아했습니다. 현재는 AI 기술을 제 창작관을 확장하고 디테일을 더해주는
+          조수로 이용하고 있으며, 단순히 일러스트 뿐만이 아니라 인터렉티브 UI 웹 제작처럼 
+          더 다양한 융합 창작에 도전 중입니다.</p>
+        </article>
+        <article class="card card-pink">
+          <span class="card-icon">🎵</span>
+          <h3>음악</h3>
+          <p>최근 밴드에 합류해 직접 음악이라는 소리를 내는 것에 도전하기 시작했습니다. 
+            앞으로는 작곡에도 도전해보고 싶어요. 다양한 방법으로 무언가를 표현하는 법을 배우는 중입니다.</p>
+        </article>
+        <article class="card card-blue">
+          <span class="card-icon">📖</span>
+          <h3>철학</h3>
+          <p>어렸을 적부터 바른 삶에 대해 관심이 많아,
+            어떻게 하면 잘 살아갈 수 있을지에 대해 공부 중입니다. 쇼펜하우어, 니체, 카뮈와 같은 실존주의 철학자들과
+            마르쿠스 아우렐리우스와 같은 현인들이 남긴 책을 읽으며 그들의 철학을 배웠습니다. 또한 돈에 관련하여 경제학 책을 읽는 중입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="chapter chapter-alt">
+      <p class="chapter-mark">✦ Chapter 2</p>
+      <h2>현재 진행 중인 프로젝트</h2>
+      <div class="project">
+        <div class="project-info">
+          <h3>인터랙티브 스토리북 웹사이트</h3>
+          <p>다양한 일러스트로 채운 여러 개의 방을 탐험하며 스스로의 내면을
+          들여다보는 개인 웹사이트를 제작 중에 있습니다. 다양한 효과와 일러스트로 원하는 분위기를 구현하고자 하였으며, 
+          동적 UI 제작 및 3D 그래픽 이용을 위해 관련 내용을 공부하고 있습니다.</p>
+          <div class="tags">
+            <span>React</span><span>GSAP</span><span>React Three Fiber</span><span>tsParticles</span><span>Howler.js</span>
+          </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+      <p>이 페이지는 AI Agent Challenge 워밍업 미션으로,<br>Claude와 함께 대화하며 만들었습니다.</p>
+      <p class="footer-mark">✦ ✦ ✦</p>
+    </footer>
+
+  </main>
+
+<script>
+  const starsContainer = document.getElementById('stars');
+  const STAR_COUNT = 40;
+  for (let i = 0; i < STAR_COUNT; i++) {
+    const star = document.createElement('span');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 55 + '%';
+    star.style.animationDelay = (Math.random() * 6) + 's';
+    star.style.setProperty('--size', (Math.random() * 2 + 1.5) + 'px');
+    starsContainer.appendChild(star);
+  }
+</script>
+</body>
+</html>

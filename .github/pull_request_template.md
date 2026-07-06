@@ -13,9 +13,18 @@
 -->
 
 ## 완료 작업 목록
+- [x] 바닐라 HTML, CSS를 이용한 AI Agent 자기소개 UI 페이지 구현
+- [x] `work` 브랜치 생성 및 소스코드 커밋/푸시 완료
+- [x] 동작 화면 스크린샷: <img width="941" height="927" alt="image" src="https://github.com/user-attachments/assets/f4592b25-d010-4b68-ac15-4413ac263cca" />
 
-## 설계 설계 과정
+## 설계 과정
+- Claude와 대화하며 내 정보를 시각적 컨셉으로 정리
+- 하늘색·분홍 팔레트와 하늘 배경을 사용한 디자인
+- index.html, style.css 파일 생성 후 work 브랜치로 push
 
 ## AI를 활용한 부분
+- HTML/CSS 구조 및 디자인 톤 설계
 
 ## 새로 알게 된 것
+- upstream / origin / local의 관계
+- PR 생성 시 base 브랜치를 본인 ID로 지정해야 하는 이유

@@ -1,0 +1,281 @@
+:root {
+  --sky-blue-deep: #6FB8E0;
+  --sky-blue: #A8D8F0;
+  --sky-blue-pale: #D6ECF9;
+  --pink-deep: #F4A6C6;
+  --pink: #FFD6E8;
+  --pink-pale: #FFF0F6;
+  --ink: #3A2E4D;
+  --cream: #FFFBFC;
+  --gold: #F2C879;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  margin: 0;
+}
+
+/* ---------- 하늘 배경 (낮/밤 공존 = tragic optimism) ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    var(--sky-blue-deep) 0%,
+    var(--sky-blue) 30%,
+    var(--pink) 65%,
+    var(--pink-pale) 100%);
+}
+
+.sun, .moon {
+  position: absolute;
+  top: 8%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.sun {
+  right: 12%;
+  background: radial-gradient(circle at 35% 35%, #FFF6D8, var(--gold) 70%);
+  box-shadow: 0 0 60px 10px rgba(242, 200, 121, 0.55);
+}
+
+.moon {
+  left: 10%;
+  top: 12%;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle at 65% 35%, #FFFFFF, var(--sky-blue-pale) 75%);
+  box-shadow: 0 0 40px 6px rgba(255, 255, 255, 0.5);
+}
+.moon::after {
+  content: "";
+  position: absolute;
+  top: -6px; left: 18px;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: var(--sky-blue);
+  opacity: 0.55;
+}
+
+.stars { position: absolute; inset: 0; }
+.star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle 6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; opacity: 0.5; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- 레이아웃 공통 ---------- */
+main { position: relative; }
+
+section {
+  padding: 7rem 1.5rem;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.chapter-mark {
+  text-align: center;
+  letter-spacing: 0.12em;
+  color: var(--sky-blue-deep);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.hero .highlight {
+  font-style: italic;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255,255,255,0.8);
+}
+
+.tagline {
+  margin-top: 1.6rem;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #4a3f61;
+  max-width: 32rem;
+}
+
+.scroll-cue {
+  margin-top: 3.5rem;
+  font-size: 0.85rem;
+  opacity: 0.65;
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ---------- Chapters ---------- */
+.chapter h2, .quote-section {
+  text-align: center;
+}
+
+.chapter h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  padding: 2rem 1.6rem;
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(111, 184, 224, 0.25);
+}
+.card-icon { font-size: 1.8rem; display: block; margin-bottom: 0.9rem; }
+.card h3 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.7rem; color: var(--ink); }
+.card p { font-size: 0.95rem; line-height: 1.7; margin: 0; color: #4a3f61; }
+.card-blue { border-top: 4px solid var(--sky-blue-deep); }
+.card-pink { border-top: 4px solid var(--pink-deep); }
+
+/* ---------- Projects ---------- */
+.chapter-alt { padding-top: 5rem; }
+
+.project {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.project-info {
+  background: rgba(255,255,255,0.75);
+  border-radius: 20px;
+  padding: 2.2rem 2.4rem;
+  max-width: 640px;
+  width: 100%;
+  border-left: 5px solid var(--pink-deep);
+}
+.project.reverse .project-info { border-left: none; border-right: 5px solid var(--sky-blue-deep); }
+
+.project-info h3 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 0.7rem;
+}
+.project-info p { font-size: 0.98rem; line-height: 1.8; color: #4a3f61; margin: 0 0 1.1rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sky-blue-pale);
+  color: #2c5f78;
+}
+.project.reverse .tags span {
+  background: var(--pink-pale);
+  color: #a04a6f;
+}
+
+/* ---------- Quote ---------- */
+.quote-section blockquote {
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--ink);
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.quote-sub {
+  margin-top: 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #6b5b85;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 3rem 1.5rem 4rem;
+  font-size: 0.9rem;
+  color: #6b5b85;
+  line-height: 1.8;
+}
+.footer-mark {
+  margin-top: 1rem;
+  letter-spacing: 0.4em;
+  color: var(--pink-deep);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
+  section { padding: 4.5rem 1.2rem; }
+  .sun { width: 80px; height: 80px; }
+  .moon { width: 60px; height: 60px; }
+  .moon::after { width: 60px; height: 60px; top: -4px; left: 12px; }
+}
