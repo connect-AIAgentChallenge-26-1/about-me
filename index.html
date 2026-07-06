@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - 임현택</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --point-color: #38bdf8;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .profile-card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 600px;
+            margin: 20px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid #334155;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+        .belong {
+            color: var(--point-color);
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            font-size: 1.2rem;
+            border-left: 4px solid var(--point-color);
+            padding-left: 10px;
+            margin: 0 0 12px 0;
+        }
+        .section p {
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .tag {
+            background-color: #334155;
+            color: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #475569;
+        }
+    </style>
+</head>
+<body>
+    <article class="article">
+        <header class="header">
+            <div class="avatar">🌱</div>
+            <h1>임현택 (hunteak1020-dev)</h1>
+            <p class="belong">경상국립대학교 컴퓨터공학과 | 23학번 (2학년)</p>
+        </header>
+
+        <section class="section">
+            <h2>소개 (Introduction)</h2>
+            <p>
+                안녕하세요! 차근차근 기초를 배워나가고 있는 컴퓨터공학과 임현택입니다.<br>
+                그동안 학과 수업을 통해 C/C++ 언어의 기초 문법을 접해보았으며, 이제 막 실제 활용과 협업을 위한 첫걸음을 내딛고 있습니다.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>공부 중인 항목 및 도구 (Learning)</h2>
+            <div class="skills">
+                <span class="tag">C / C++ (기초 문법 공부)</span>
+                <span class="tag">Git & GitHub (이번 프로젝트로 입문)</span>
+                <span class="tag">Node.js (이번에 처음 설치)</span>
+                <span class="tag">HTML5 / CSS3 (이번 미션으로 첫 실습)</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>이번 워밍업 목표</h2>
+            <p>
+                ✓ 이번 챌린지를 계기로 Git과 GitHub 사용법 확실하게 익히기<br>
+                ✓ Node.js 등 개발 환경 구축을 내 손으로 직접 완료하기<br>
+                ✓ 모르는 부분은 배워가며 첫 Pull Request 제출 성공하기
+            </p>
+        </section>
+    </article>
+
+</body>
+</html>
